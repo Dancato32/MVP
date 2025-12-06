@@ -1,0 +1,346 @@
+<!-- accounts/templates/accounts/login.html -->
+{% extends 'base.html' %}
+
+{% block title %}Login - NEXA AI{% endblock %}
+
+{% block extra_css %}
+<style>
+    .login-hero {
+        background: linear-gradient(135deg, #4a6fff, #00d4aa);
+        color: white;
+        padding: 50px 0;
+        border-radius: 0 0 40px 40px;
+        text-align: center;
+    }
+    
+    .login-card {
+        background: white;
+        border-radius: 35px;
+        padding: 40px;
+        margin: -30px auto 40px;
+        border: 6px solid #ffd93d;
+        box-shadow: 0 20px 60px rgba(74, 111, 255, 0.3);
+        max-width: 500px;
+        position: relative;
+        z-index: 10;
+    }
+    
+    .form-group-animated {
+        position: relative;
+        margin-bottom: 25px;
+    }
+    
+    .form-label-fun {
+        display: block;
+        font-family: 'Comic Neue', cursive;
+        font-weight: 700;
+        color: #4a6fff;
+        margin-bottom: 10px;
+        font-size: 1.2rem;
+    }
+    
+    .form-input-fun {
+        width: 100%;
+        padding: 15px 20px;
+        border: 3px solid #e6f7ff;
+        border-radius: 15px;
+        font-size: 1.1rem;
+        font-family: 'Nunito', sans-serif;
+        transition: all 0.3s;
+        background: #f8fcff;
+    }
+    
+    .form-input-fun:focus {
+        outline: none;
+        border-color: #4a6fff;
+        background: white;
+        box-shadow: 0 0 0 4px rgba(74, 111, 255, 0.1);
+        transform: translateY(-2px);
+    }
+    
+    .btn-login {
+        background: linear-gradient(135deg, #00d4aa, #4a6fff);
+        border: none;
+        border-radius: 50px;
+        padding: 18px 40px;
+        font-size: 1.3rem;
+        font-weight: 800;
+        font-family: 'Comic Neue', cursive;
+        color: white;
+        box-shadow: 0 10px 30px rgba(0, 212, 170, 0.4);
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        width: 100%;
+        margin-top: 20px;
+    }
+    
+    .btn-login:hover {
+        transform: translateY(-5px) scale(1.02);
+        box-shadow: 0 15px 40px rgba(0, 212, 170, 0.6);
+    }
+    
+    .login-options {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin: 20px 0;
+    }
+    
+    .login-option {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f0f9ff;
+        border: 2px solid #e6f7ff;
+        color: #4a6fff;
+        font-size: 1.2rem;
+        text-decoration: none;
+        transition: all 0.3s;
+    }
+    
+    .login-option:hover {
+        transform: translateY(-5px);
+        background: #4a6fff;
+        color: white;
+    }
+    
+    .error-message {
+        background: #fff0f3;
+        color: #ff6b9d;
+        padding: 15px;
+        border-radius: 15px;
+        border: 3px solid #ff6b9d;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        animation: shake 0.5s;
+    }
+    
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-5px); }
+        75% { transform: translateX(5px); }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="login-hero">
+    <div class="container">
+        <h1 class="display-4 fw-bold">Welcome Back! 👋</h1>
+        <p class="lead fs-3">Login to continue your learning adventure!</p>
+        <div class="emoji-list mt-3">
+            <span class="emoji floating">🤖</span>
+            <span class="emoji floating">🎓</span>
+            <span class="emoji floating">📚</span>
+            <span class="emoji floating">✨</span>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Login Card -->
+    <div class="login-card">
+        <h2 class="text-center rainbow-text mb-4">Login to NEXA AI</h2>
+        
+        {% if form.errors %}
+        <div class="error-message">
+            <i class="fas fa-exclamation-triangle fa-2x"></i>
+            <div>
+                <strong>Login failed!</strong>
+                <p class="mb-0">Please check your credentials and try again.</p>
+            </div>
+        </div>
+        {% endif %}
+        
+        <form method="post" id="loginForm">
+            {% csrf_token %}
+            
+            <!-- Username/Email Field -->
+            <div class="form-group-animated">
+                <label for="id_username_or_email" class="form-label-fun">
+                    <i class="fas fa-user me-2"></i>Username or Email
+                </label>
+                {{ form.username_or_email }}
+                {% if form.username_or_email.errors %}
+                <div class="text-danger mt-1">
+                    {{ form.username_or_email.errors }}
+                </div>
+                {% endif %}
+            </div>
+            
+            <!-- Password Field -->
+            <div class="form-group-animated">
+                <label for="id_password" class="form-label-fun">
+                    <i class="fas fa-lock me-2"></i>Password
+                </label>
+                {{ form.password }}
+                {% if form.password.errors %}
+                <div class="text-danger mt-1">
+                    {{ form.password.errors }}
+                </div>
+                {% endif %}
+                <div class="text-end mt-2">
+                    <a href="#" class="text-decoration-none">
+                        <small><i class="fas fa-question-circle me-1"></i>Forgot password?</small>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Remember Me -->
+            <div class="form-check mb-4">
+                {{ form.remember_me }}
+                <label class="form-check-label" for="{{ form.remember_me.id_for_label }}">
+                    Remember me for 30 days
+                </label>
+            </div>
+            
+            <!-- Submit Button -->
+            <button type="submit" class="btn-login" id="loginBtn">
+                <i class="fas fa-sign-in-alt"></i>
+                <span>Login to Continue</span>
+            </button>
+        </form>
+        
+        <!-- Signup Link -->
+        <div class="text-center mt-4">
+            <p class="mb-3">
+                <span class="emoji">🎯</span>
+                New to NEXA AI? 
+                <a href="{% url 'signup' %}" class="text-primary fw-bold">
+                    <i class="fas fa-user-plus me-1"></i>Create an account
+                </a>
+            </p>
+        </div>
+        
+        <!-- Alternative Login Options -->
+        <div class="text-center mt-4 pt-4 border-top">
+            <p class="text-muted mb-3">Or login with:</p>
+            <div class="login-options">
+                <a href="#" class="login-option" title="Google">
+                    <i class="fab fa-google"></i>
+                </a>
+                <a href="#" class="login-option" title="Microsoft">
+                    <i class="fab fa-microsoft"></i>
+                </a>
+                <a href="#" class="login-option" title="School ID">
+                    <i class="fas fa-graduation-cap"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Login Benefits -->
+    <div class="row mt-5">
+        <div class="col-md-4 mb-4">
+            <div class="text-center p-4 bubble">
+                <i class="fas fa-sync-alt fa-2x text-primary mb-3"></i>
+                <h5>Sync Progress</h5>
+                <p class="text-muted">Pick up where you left off on any device!</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="text-center p-4 bubble">
+                <i class="fas fa-shield-alt fa-2x text-success mb-3"></i>
+                <h5>Secure Access</h5>
+                <p class="text-muted">Your data is always safe and protected!</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="text-center p-4 bubble">
+                <i class="fas fa-bolt fa-2x text-warning mb-3"></i>
+                <h5>Fast Loading</h5>
+                <p class="text-muted">Get instant access to your dashboard!</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Form submission animation
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        const submitBtn = document.getElementById('loginBtn');
+        const originalText = submitBtn.innerHTML;
+        
+        // Disable button and show loading
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `
+            <i class="fas fa-spinner fa-spin"></i>
+            <span>Logging in...</span>
+        `;
+        
+        // Add fun animation
+        const loginIcon = document.createElement('div');
+        loginIcon.innerHTML = '🔐';
+        loginIcon.style.position = 'fixed';
+        loginIcon.style.bottom = '50px';
+        loginIcon.style.right = '50px';
+        loginIcon.style.fontSize = '40px';
+        loginIcon.style.animation = 'unlock 1.5s forwards';
+        document.body.appendChild(loginIcon);
+        
+        // Add CSS for animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes unlock {
+                0% { transform: rotate(0deg) scale(1); opacity: 1; }
+                50% { transform: rotate(180deg) scale(1.2); opacity: 0.8; }
+                100% { transform: rotate(360deg) scale(0); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Remove icon after animation
+        setTimeout(() => {
+            loginIcon.remove();
+            style.remove();
+        }, 1500);
+    });
+    
+    // Add focus effects to form inputs
+    document.addEventListener('DOMContentLoaded', function() {
+        const formInputs = document.querySelectorAll('.form-input-fun');
+        
+        formInputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'translateY(-2px)';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'translateY(0)';
+            });
+        });
+        
+        // Add placeholder animation
+        const usernameInput = document.getElementById('id_username_or_email');
+        const passwordInput = document.getElementById('id_password');
+        
+        if (usernameInput) {
+            usernameInput.addEventListener('input', function() {
+                if (this.value.length > 0) {
+                    this.style.background = '#f0fff9';
+                } else {
+                    this.style.background = '#f8fcff';
+                }
+            });
+        }
+        
+        if (passwordInput) {
+            passwordInput.addEventListener('input', function() {
+                const strength = Math.min(this.value.length * 10, 100);
+                this.style.background = `linear-gradient(90deg, #e6f7ff ${strength}%, #f8fcff ${strength}%)`;
+            });
+        }
+    });
+</script>
+{% endblock %}

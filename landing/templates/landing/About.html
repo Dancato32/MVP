@@ -1,0 +1,366 @@
+<!-- landing/templates/landing/about.html -->
+{% extends 'base.html' %}
+
+{% block title %}About NEXA AI - Fun Learning Friends! 🤖{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hero-about {
+        background: linear-gradient(135deg, #4a6fff, #00d4aa);
+        color: white;
+        padding: 60px 0;
+        border-radius: 0 0 40px 40px;
+        text-align: center;
+    }
+    
+    .hero-about h1 {
+        font-size: 3.5rem;
+        text-shadow: 3px 3px 0 rgba(0,0,0,0.1);
+    }
+    
+    .mission-card {
+        background: white;
+        border-radius: 30px;
+        padding: 40px;
+        margin: 40px 0;
+        border: 5px solid #ffd93d;
+        position: relative;
+        box-shadow: 0 15px 40px rgba(74, 111, 255, 0.2);
+    }
+    
+    .mission-card:before {
+        content: '🎯';
+        position: absolute;
+        top: -25px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 2.5rem;
+        background: white;
+        padding: 10px;
+        border-radius: 50%;
+        border: 3px solid #ffd93d;
+    }
+    
+    .stat-number {
+        font-size: 3.5rem;
+        font-weight: 800;
+        background: linear-gradient(90deg, #ff6b9d, #ff9a3c);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        display: block;
+    }
+    
+    .fun-fact {
+        background: linear-gradient(135deg, #e6f7ff, #f0fff4);
+        border-left: 8px solid #00d4aa;
+        padding: 20px;
+        margin: 20px 0;
+        border-radius: 0 20px 20px 0;
+    }
+    
+    .team-avatar {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #4a6fff, #ff9a3c);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+        font-size: 3rem;
+        color: white;
+        border: 5px solid white;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    
+    .achievement-badge {
+        display: inline-block;
+        background: linear-gradient(135deg, #ffd93d, #ff9a3c);
+        color: white;
+        padding: 10px 20px;
+        border-radius: 50px;
+        margin: 10px;
+        font-weight: 700;
+        box-shadow: 0 5px 15px rgba(255, 154, 60, 0.3);
+    }
+    
+    .interactive-quiz {
+        background: white;
+        border-radius: 25px;
+        padding: 30px;
+        margin: 30px 0;
+        border: 4px dashed #4a6fff;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    
+    .interactive-quiz:hover {
+        background: #f0f9ff;
+        transform: scale(1.02);
+    }
+    
+    .learning-path {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px;
+        background: white;
+        border-radius: 20px;
+        margin: 20px 0;
+        border: 3px solid #00d4aa;
+    }
+    
+    .path-step {
+        text-align: center;
+        padding: 15px;
+        background: #f0f9ff;
+        border-radius: 15px;
+        flex: 1;
+        margin: 0 10px;
+        transition: all 0.3s;
+    }
+    
+    .path-step:hover {
+        transform: translateY(-5px);
+        background: #e6f7ff;
+    }
+    
+    .path-step-number {
+        display: block;
+        width: 40px;
+        height: 40px;
+        background: #4a6fff;
+        color: white;
+        border-radius: 50%;
+        line-height: 40px;
+        margin: 0 auto 10px;
+        font-weight: 700;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-about">
+    <div class="container">
+        <h1 class="rainbow-text">Meet NEXA AI! 🤖</h1>
+        <p class="lead fs-3">Your Fun Learning Friend from Ghana! 🇬🇭</p>
+        <div class="mt-4">
+            <span class="emoji floating">🎓</span>
+            <span class="emoji floating">📚</span>
+            <span class="emoji floating">✨</span>
+            <span class="emoji floating">🎮</span>
+            <span class="emoji floating">🏆</span>
+        </div>
+    </div>
+</div>
+
+<div class="container my-5">
+    <!-- Mission Card -->
+    <div class="mission-card animate__animated animate__fadeInUp">
+        <h2 class="text-center mb-4 rainbow-text">Our Super Mission! 🚀</h2>
+        <p class="fs-5 text-center">
+            NEXA AI was born to make learning FUN for every Ghanaian student! 
+            We believe every child deserves a smart, friendly AI tutor who understands 
+            Ghana's curriculum and speaks your language!
+        </p>
+        
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="fun-fact">
+                    <h4><i class="fas fa-lightbulb me-2"></i>Fun Fact!</h4>
+                    <p>Our AI tutor can explain math problems using Ghanaian examples like kenkey, jollof rice, and football! ⚽</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="fun-fact">
+                    <h4><i class="fas fa-gamepad me-2"></i>Learning Games!</h4>
+                    <p>Turn boring subjects into exciting games and challenges! 🎮</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Why We Started -->
+    <div class="card-kid mt-5 position-relative">
+        <div class="sticker">NEW!</div>
+        <div class="card-kid-header">
+            <i class="fas fa-rocket me-2"></i>Why We Started This Adventure!
+        </div>
+        <div class="card-body p-4">
+            <p class="fs-5">
+                Our founders noticed that many students in Ghana need extra help but 
+                can't always get a tutor. So we created a SUPER AI TUTOR that's:
+            </p>
+            
+            <div class="learning-path">
+                <div class="path-step">
+                    <span class="path-step-number">1</span>
+                    <i class="fas fa-bolt fs-3 text-warning"></i>
+                    <p class="mt-2">Available 24/7</p>
+                </div>
+                <div class="path-step">
+                    <span class="path-step-number">2</span>
+                    <i class="fas fa-heart fs-3 text-danger"></i>
+                    <p class="mt-2">Patient & Friendly</p>
+                </div>
+                <div class="path-step">
+                    <span class="path-step-number">3</span>
+                    <i class="fas fa-gamepad fs-3 text-primary"></i>
+                    <p class="mt-2">Makes Learning Fun</p>
+                </div>
+                <div class="path-step">
+                    <span class="path-step-number">4</span>
+                    <i class="fas fa-graduation-cap fs-3 text-success"></i>
+                    <p class="mt-2">Knows Ghana Syllabus</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Our Super Team -->
+    <h2 class="text-center my-5 rainbow-text">
+        <i class="fas fa-users me-2"></i>Meet Our Super Team! 🦸‍♂️🦸‍♀️
+    </h2>
+    
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="team-avatar">
+                👨‍🏫
+            </div>
+            <div class="text-center mt-3">
+                <h4>Dr. Kwame Osei</h4>
+                <p class="text-primary fw-bold">Super CEO & Founder</p>
+                <p class="text-muted">Makes sure learning stays FUN! Has 15+ years teaching magic!</p>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="team-avatar">
+                👩‍💻
+            </div>
+            <div class="text-center mt-3">
+                <h4>Ama Serwaa Mensah</h4>
+                <p class="text-primary fw-bold">Tech Wizard (CTO)</p>
+                <p class="text-muted">Builds all the cool AI features and games! 🎮</p>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="team-avatar">
+                📚
+            </div>
+            <div class="text-center mt-3">
+                <h4>Mr. Kofi Annan</h4>
+                <p class="text-primary fw-bold">Curriculum Master</p>
+                <p class="text-muted">Knows everything about Ghana's school syllabus! 🎓</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Our Amazing Numbers -->
+    <div class="text-center my-5">
+        <h2 class="rainbow-text mb-4">Our Amazing Numbers! 📊</h2>
+        <p class="lead">Check out how many friends are learning with us!</p>
+        
+        <div class="row mt-4">
+            <div class="col-md-3 col-6 mb-4">
+                <span class="stat-number pulse">15K+</span>
+                <p>Super Students! 👧👦</p>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+                <span class="stat-number pulse">500+</span>
+                <p>School Friends 🏫</p>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+                <span class="stat-number pulse">45%</span>
+                <p>Better Grades! 📈</p>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+                <span class="stat-number pulse">10</span>
+                <p>Regions in Ghana 🇬🇭</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Quiz -->
+    <div class="interactive-quiz" onclick="showQuizAnswer()">
+        <h4><i class="fas fa-question-circle me-2 text-warning"></i>Quick Quiz! 🤔</h4>
+        <p class="mb-0">What subject do students improve the most with NEXA AI?</p>
+        <p class="text-muted small">(Click to reveal answer!)</p>
+        <div id="quizAnswer" style="display: none;">
+            <div class="alert alert-success mt-2">
+                <i class="fas fa-trophy me-2"></i>
+                <strong>Mathematics! 🎉</strong> Students improve by an average of 52% in Math with our AI tutor!
+            </div>
+        </div>
+    </div>
+
+    <!-- Achievements Badges -->
+    <div class="text-center my-5">
+        <h4 class="rainbow-text">Our Cool Achievements! 🏆</h4>
+        <div class="mt-3">
+            <span class="achievement-badge">🏆 Best EdTech 2023</span>
+            <span class="achievement-badge">⭐ Parent Choice Award</span>
+            <span class="achievement-badge">🎯 Top Learning App</span>
+            <span class="achievement-badge">👨‍👩‍👧‍👦 Family Friendly</span>
+        </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="text-center my-5">
+        <h2 class="rainbow-text">Ready to Join the Fun? 🎉</h2>
+        <p class="lead mb-4">Join thousands of Ghanaian students learning the fun way!</p>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="{% url 'signup' %}" class="btn btn-primary btn-lg">
+                <i class="fas fa-user-plus me-2"></i>Join Free Today!
+            </a>
+            <a href="{% url 'contact' %}" class="btn btn-secondary btn-lg">
+                <i class="fas fa-question-circle me-2"></i>Ask Questions
+            </a>
+        </div>
+        <p class="mt-3 text-muted">
+            <i class="fas fa-shield-alt me-1"></i>
+            Safe & Secure | <i class="fas fa-smile me-1"></i>100% Kid-Friendly | 
+            <i class="fas fa-graduation-cap me-1"></i>Curriculum Approved
+        </p>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function showQuizAnswer() {
+        const answerDiv = document.getElementById('quizAnswer');
+        answerDiv.style.display = answerDiv.style.display === 'none' ? 'block' : 'none';
+        
+        // Playful sound effect (you can add actual sound files)
+        console.log('Quiz answered! Ding! 🎯');
+    }
+    
+    // Make numbers count up
+    document.addEventListener('DOMContentLoaded', function() {
+        const statNumbers = document.querySelectorAll('.stat-number');
+        statNumbers.forEach(stat => {
+            const finalNumber = parseInt(stat.textContent.replace('K+', '000').replace('+', ''));
+            if (!isNaN(finalNumber)) {
+                let current = 0;
+                const increment = finalNumber / 50;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= finalNumber) {
+                        stat.textContent = stat.textContent.includes('K+') ? 
+                            (finalNumber/1000) + 'K+' : 
+                            stat.textContent.includes('%') ? 
+                            stat.textContent : 
+                            Math.round(finalNumber) + '+';
+                        clearInterval(timer);
+                    } else {
+                        // Don't update during animation to keep it simple
+                    }
+                }, 50);
+            }
+        });
+    });
+</script>
+{% endblock %}

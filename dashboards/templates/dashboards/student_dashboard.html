@@ -1,0 +1,471 @@
+<!-- dashboards/templates/dashboards/student_dashboard.html -->
+{% extends 'base.html' %}
+
+{% block title %}Student Dashboard 👦 | NEXA AI{% endblock %}
+
+{% block extra_css %}
+<style>
+    .dashboard-hero {
+        background: linear-gradient(135deg, #00d4aa, #4a6fff);
+        color: white;
+        padding: 40px 0;
+        border-radius: 0 0 40px 40px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .dashboard-hero:before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="white" opacity="0.2"/></svg>');
+        background-size: 20px 20px;
+    }
+    
+    .user-avatar {
+        font-size: 4rem;
+        margin-bottom: 15px;
+        display: inline-block;
+        background: white;
+        border-radius: 50%;
+        padding: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin: 30px 0;
+    }
+    
+    .stat-card {
+        background: white;
+        border-radius: 20px;
+        padding: 25px;
+        text-align: center;
+        border: 3px solid #e6f7ff;
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .stat-card:hover {
+        transform: translateY(-5px);
+        border-color: #4a6fff;
+        box-shadow: 0 15px 40px rgba(74, 111, 255, 0.2);
+    }
+    
+    .stat-card:before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(90deg, #00d4aa, #4a6fff);
+    }
+    
+    .stat-value {
+        font-size: 2.5rem;
+        font-weight: 800;
+        display: block;
+        margin-bottom: 10px;
+        background: linear-gradient(90deg, #00d4aa, #4a6fff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    
+    .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+        margin: 40px 0;
+    }
+    
+    .feature-card {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        text-align: center;
+        border: 3px solid #e6f7ff;
+        transition: all 0.3s;
+        height: 100%;
+    }
+    
+    .feature-card:hover {
+        transform: translateY(-8px);
+        border-color: #4a6fff;
+    }
+    
+    .feature-icon {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        display: block;
+        transition: all 0.3s;
+    }
+    
+    .feature-card:hover .feature-icon {
+        transform: scale(1.2) rotate(5deg);
+    }
+    
+    .progress-circle {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: conic-gradient(#00d4aa 75%, #e6f7ff 0%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        position: relative;
+    }
+    
+    .progress-circle:before {
+        content: '';
+        position: absolute;
+        width: 100px;
+        height: 100px;
+        background: white;
+        border-radius: 50%;
+    }
+    
+    .progress-circle span {
+        position: relative;
+        z-index: 1;
+        font-size: 1.8rem;
+        font-weight: 700;
+        background: linear-gradient(90deg, #00d4aa, #4a6fff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    
+    .goal-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px;
+        background: #f8fcff;
+        border-radius: 15px;
+        margin-bottom: 10px;
+        border: 2px solid #e6f7ff;
+    }
+    
+    .goal-item.completed {
+        background: #f0fff9;
+        border-color: #00d4aa;
+    }
+    
+    .goal-item.in-progress {
+        background: #fff9f0;
+        border-color: #ff9a3c;
+    }
+    
+    .quick-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        justify-content: center;
+        margin: 30px 0;
+    }
+    
+    .action-btn {
+        padding: 15px 30px;
+        border-radius: 50px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        transition: all 0.3s;
+        text-decoration: none;
+    }
+    
+    .action-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="dashboard-hero">
+    <div class="container">
+        <div class="user-avatar">
+            {{ profile.avatar|default:"👦" }}
+        </div>
+        <h1 class="display-5 fw-bold">Welcome back, {{ user.first_name|default:user.username }}! 🎓</h1>
+        <p class="lead">Level {{ progress.level|default:"1" }} Student • {{ profile.get_grade_level_display|default:"Ready to learn!" }}</p>
+        
+        <div class="quick-actions">
+            <a href="#" class="action-btn btn btn-primary">
+                <i class="fas fa-play-circle me-2"></i>Continue Lesson
+            </a>
+            <a href="#" class="action-btn btn btn-secondary">
+                <i class="fas fa-gamepad me-2"></i>Play Games
+            </a>
+            <a href="#" class="action-btn btn btn-warning">
+                <i class="fas fa-trophy me-2"></i>View Badges
+            </a>
+            <a href="#" class="action-btn btn btn-success">
+                <i class="fas fa-robot me-2"></i>Ask AI Tutor
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="container my-5">
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <span class="stat-value">{{ progress.total_points|default:"1250" }}</span>
+            <strong>Learning Points</strong>
+            <p class="text-muted mb-0">Earn more by completing lessons!</p>
+        </div>
+        <div class="stat-card">
+            <span class="stat-value">{{ progress.completed_lessons|default:"24" }}</span>
+            <strong>Lessons Completed</strong>
+            <p class="text-muted mb-0">Great progress! Keep going!</p>
+        </div>
+        <div class="stat-card">
+            <span class="stat-value">{{ progress.daily_streak|default:"5" }}</span>
+            <strong>Day Streak</strong>
+            <p class="text-muted mb-0">Don't break the chain! 🔥</p>
+        </div>
+        <div class="stat-card">
+            <div class="progress-circle">
+                <span>{{ progress.weekly_progress|default:"75" }}%</span>
+            </div>
+            <strong>Weekly Progress</strong>
+        </div>
+    </div>
+    
+    <!-- Today's Goals -->
+    <div class="bubble mb-5">
+        <h3 class="rainbow-text mb-4"><i class="fas fa-bullseye me-2"></i>Today's Learning Goals</h3>
+        <div class="goal-item completed">
+            <div>
+                <i class="fas fa-check-circle text-success me-2"></i>
+                <strong>Complete Math Quiz</strong>
+                <p class="mb-0 text-muted">Algebra basics - 95% score!</p>
+            </div>
+            <span class="badge bg-success">Completed ✅</span>
+        </div>
+        <div class="goal-item in-progress">
+            <div>
+                <i class="fas fa-spinner text-warning me-2 fa-spin"></i>
+                <strong>Read English Chapter</strong>
+                <p class="mb-0 text-muted">Comprehension practice - 60% done</p>
+            </div>
+            <span class="badge bg-warning">In Progress ⏳</span>
+        </div>
+        <div class="goal-item">
+            <div>
+                <i class="fas fa-clock text-primary me-2"></i>
+                <strong>Science Experiment</strong>
+                <p class="mb-0 text-muted">Virtual lab - Not started</p>
+            </div>
+            <span class="badge bg-secondary">Pending 📅</span>
+        </div>
+    </div>
+    
+    <!-- Learning Features -->
+    <h2 class="text-center rainbow-text mb-4">Your Learning Tools 🛠️</h2>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <div class="feature-icon">🎮</div>
+            <h4>Learning Games</h4>
+            <p>Play fun educational games to master subjects!</p>
+            <a href="#" class="btn btn-primary btn-sm mt-3">
+                <i class="fas fa-play me-1"></i> Play Now
+            </a>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📚</div>
+            <h4>Study Materials</h4>
+            <p>Access your textbooks, notes, and resources!</p>
+            <a href="#" class="btn btn-primary btn-sm mt-3">
+                <i class="fas fa-book-open me-1"></i> Study Now
+            </a>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🏆</div>
+            <h4>Achievements</h4>
+            <p>Track your badges and learning milestones!</p>
+            <a href="#" class="btn btn-primary btn-sm mt-3">
+                <i class="fas fa-trophy me-1"></i> View Badges
+            </a>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🤖</div>
+            <h4>AI Tutor</h4>
+            <p>Get personalized help from your AI assistant!</p>
+            <a href="#" class="btn btn-primary btn-sm mt-3">
+                <i class="fas fa-robot me-1"></i> Ask Tutor
+            </a>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📝</div>
+            <h4>Assignments</h4>
+            <p>View and submit your homework!</p>
+            <a href="#" class="btn btn-primary btn-sm mt-3">
+                <i class="fas fa-tasks me-1"></i> View Assignments
+            </a>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h4>Progress Reports</h4>
+            <p>See detailed reports of your learning!</p>
+            <a href="#" class="btn btn-primary btn-sm mt-3">
+                <i class="fas fa-chart-line me-1"></i> View Progress
+            </a>
+        </div>
+    </div>
+    
+    <!-- Recent Activity -->
+    <div class="row mt-5">
+        <div class="col-md-8">
+            <div class="bubble">
+                <h4 class="rainbow-text"><i class="fas fa-history me-2"></i>Recent Activity</h4>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Activity</th>
+                                <th>Subject</th>
+                                <th>Score</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    Math Quiz
+                                </td>
+                                <td>Mathematics</td>
+                                <td><span class="badge bg-success">95%</span></td>
+                                <td>2 hours ago</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <i class="fas fa-spinner text-warning me-2"></i>
+                                    English Reading
+                                </td>
+                                <td>English</td>
+                                <td><span class="badge bg-warning">60%</span></td>
+                                <td>Yesterday</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <i class="fas fa-medal text-info me-2"></i>
+                                    Science Game
+                                </td>
+                                <td>Science</td>
+                                <td><span class="badge bg-info">Gold Medal</span></td>
+                                <td>2 days ago</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="bubble">
+                <h4 class="rainbow-text"><i class="fas fa-fire me-2"></i>Streak Challenge</h4>
+                <div class="text-center my-4">
+                    <div style="font-size: 3rem;">🔥</div>
+                    <h2 class="my-3">{{ progress.daily_streak|default:"5" }} Days</h2>
+                    <p class="text-muted">Keep learning every day to maintain your streak!</p>
+                </div>
+                <div class="d-grid">
+                    <button class="btn btn-warning">
+                        <i class="fas fa-bolt me-2"></i> Continue Streak
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Animate progress circle
+    document.addEventListener('DOMContentLoaded', function() {
+        const progressCircle = document.querySelector('.progress-circle');
+        if (progressCircle) {
+            const progressValue = progressCircle.querySelector('span');
+            let currentProgress = 0;
+            const targetProgress = parseInt(progressValue.textContent);
+            const interval = setInterval(() => {
+                currentProgress++;
+                progressValue.textContent = currentProgress + '%';
+                progressCircle.style.background = `conic-gradient(#00d4aa ${currentProgress}%, #e6f7ff 0%)`;
+                
+                if (currentProgress >= targetProgress) {
+                    clearInterval(interval);
+                }
+            }, 30);
+        }
+        
+        // Add confetti effect when clicking complete goal
+        const completeBtns = document.querySelectorAll('.goal-item');
+        completeBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                if (!this.classList.contains('completed')) {
+                    this.classList.add('completed');
+                    
+                    // Add celebration effect
+                    for (let i = 0; i < 20; i++) {
+                        setTimeout(() => {
+                            const confetti = document.createElement('span');
+                            confetti.innerHTML = '🎉';
+                            confetti.style.position = 'fixed';
+                            confetti.style.left = Math.random() * window.innerWidth + 'px';
+                            confetti.style.top = '-50px';
+                            confetti.style.fontSize = '20px';
+                            confetti.style.zIndex = '9999';
+                            confetti.style.animation = `fall ${1 + Math.random()}s linear forwards`;
+                            document.body.appendChild(confetti);
+                            
+                            setTimeout(() => confetti.remove(), 2000);
+                        }, i * 100);
+                    }
+                    
+                    // Add CSS for falling animation
+                    const style = document.createElement('style');
+                    style.textContent = `
+                        @keyframes fall {
+                            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+                            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                    setTimeout(() => style.remove(), 3000);
+                }
+            });
+        });
+        
+        // Add streak animation
+        const streakBtn = document.querySelector('.btn-warning');
+        if (streakBtn) {
+            streakBtn.addEventListener('click', function() {
+                const fireIcon = this.querySelector('.fa-bolt');
+                fireIcon.style.animation = 'pulse 0.5s 3';
+                
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fas fa-check me-2"></i> Streak Updated!';
+                    this.classList.remove('btn-warning');
+                    this.classList.add('btn-success');
+                    this.disabled = true;
+                }, 1500);
+            });
+        }
+    });
+</script>
+{% endblock %}

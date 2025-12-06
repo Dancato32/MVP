@@ -1,0 +1,126 @@
+<!-- ai_tutor/templates/ai_tutor/assignment_generator.html -->
+{% extends 'base.html' %}
+
+{% block title %}AI Assignment Generator | NEXA AI{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0"><i class="fas fa-robot mr-2"></i>AI Assignment Generator</h3>
+                </div>
+                <div class="card-body">
+                    <p class="lead">Let AI create personalized practice assignments for you!</p>
+                    
+                    <form method="post" id="assignmentForm">
+                        {% csrf_token %}
+                        
+                        <div class="mb-4">
+                            <label class="form-label">What topic would you like to practice?</label>
+                            {{ form.topic }}
+                        </div>
+                        
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label">Subject</label>
+                                {{ form.subject }}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Number of Questions</label>
+                                {{ form.num_questions }}
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label">Difficulty Level</label>
+                            <div class="d-flex gap-3">
+                                {% for choice in form.difficulty %}
+                                <div class="form-check">
+                                    {{ choice.tag }}
+                                    <label class="form-check-label" for="{{ choice.id_for_label }}">
+                                        {{ choice.choice_label }}
+                                    </label>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-magic mr-2"></i>Generate AI Assignment
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div class="mt-4">
+                        <h5>How it works:</h5>
+                        <ul>
+                            <li>AI creates unique questions based on your topic</li>
+                            <li>Get instant grading and feedback</li>
+                            <li>Track your progress over time</li>
+                            <li>Receive personalized recommendations</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Additional JavaScript specific to assignment generator
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add character animation to form
+        const form = document.getElementById('assignmentForm');
+        if (form) {
+            const topicInput = form.querySelector('#id_topic');
+            if (topicInput) {
+                topicInput.addEventListener('input', function() {
+                    if (this.value.length > 0) {
+                        this.style.borderColor = 'var(--secondary-green)';
+                        this.style.boxShadow = '0 0 0 0.25rem rgba(0, 212, 170, 0.25)';
+                    } else {
+                        this.style.borderColor = 'var(--primary-blue)';
+                        this.style.boxShadow = '';
+                    }
+                });
+            }
+            
+            // Add fun validation
+            form.addEventListener('submit', function(e) {
+                const topic = form.querySelector('#id_topic').value;
+                if (!topic || topic.length < 3) {
+                    e.preventDefault();
+                    AIHelper.showNotification('Please enter a topic with at least 3 characters!', 'warning');
+                    return false;
+                }
+                
+                // Add success animation
+                const submitBtn = form.querySelector('button[type="submit"]');
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>AI is thinking... 🤖';
+                
+                // Show fun message while generating
+                setTimeout(() => {
+                    AIHelper.showNotification('AI is creating your assignment! This might take a few seconds...', 'info');
+                }, 1000);
+            });
+        }
+        
+        // Add fun hover effects to form elements
+        const formControls = document.querySelectorAll('.form-control, .form-select, .form-check');
+        formControls.forEach(control => {
+            control.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-2px)';
+            });
+            
+            control.addEventListener('mouseleave', function() {
+                this.style.transform = '';
+            });
+        });
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,377 @@
+<!-- dashboards/templates/dashboards/teacher_dashboard.html -->
+{% extends 'base.html' %}
+
+{% block title %}Teacher Dashboard 👨‍🏫 | NEXA AI{% endblock %}
+
+{% block extra_css %}
+<style>
+    .dashboard-hero {
+        background: linear-gradient(135deg, #4a6fff, #6a8cff);
+        color: white;
+        padding: 40px 0;
+        border-radius: 0 0 40px 40px;
+        text-align: center;
+    }
+    
+    .teacher-avatar {
+        font-size: 4rem;
+        margin-bottom: 15px;
+        display: inline-block;
+        background: white;
+        color: #4a6fff;
+        border-radius: 50%;
+        padding: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin: 30px 0;
+    }
+    
+    .stat-card {
+        background: white;
+        border-radius: 20px;
+        padding: 25px;
+        text-align: center;
+        border: 3px solid #e6f7ff;
+        transition: all 0.3s;
+    }
+    
+    .stat-card:hover {
+        transform: translateY(-5px);
+        border-color: #4a6fff;
+    }
+    
+    .stat-value {
+        font-size: 2.5rem;
+        font-weight: 800;
+        display: block;
+        margin-bottom: 10px;
+        color: #4a6fff;
+    }
+    
+    .classroom-card {
+        background: white;
+        border-radius: 20px;
+        padding: 25px;
+        margin: 20px 0;
+        border: 3px solid #e6f7ff;
+        transition: all 0.3s;
+    }
+    
+    .classroom-card:hover {
+        transform: translateY(-5px);
+        border-color: #4a6fff;
+        box-shadow: 0 15px 40px rgba(74, 111, 255, 0.2);
+    }
+    
+    .student-list {
+        max-height: 300px;
+        overflow-y: auto;
+    }
+    
+    .student-item {
+        display: flex;
+        align-items: center;
+        padding: 10px 15px;
+        border-bottom: 1px solid #e6f7ff;
+        transition: all 0.3s;
+    }
+    
+    .student-item:hover {
+        background: #f8fcff;
+        transform: translateX(5px);
+    }
+    
+    .student-avatar {
+        font-size: 1.5rem;
+        margin-right: 15px;
+    }
+    
+    .progress-bar-small {
+        height: 8px;
+        background: #e6f7ff;
+        border-radius: 4px;
+        overflow: hidden;
+        margin: 5px 0;
+    }
+    
+    .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #00d4aa, #4a6fff);
+        border-radius: 4px;
+    }
+    
+    .assignment-card {
+        background: white;
+        border-radius: 15px;
+        padding: 20px;
+        margin: 10px 0;
+        border: 2px solid #e6f7ff;
+        transition: all 0.3s;
+    }
+    
+    .assignment-card:hover {
+        transform: translateX(5px);
+        border-color: #4a6fff;
+    }
+    
+    .quick-action-btn {
+        padding: 12px 25px;
+        border-radius: 50px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        transition: all 0.3s;
+        text-decoration: none;
+        margin: 5px;
+    }
+    
+    .feature-icon-teacher {
+        font-size: 2.5rem;
+        color: #4a6fff;
+        margin-bottom: 15px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="dashboard-hero">
+    <div class="container">
+        <div class="teacher-avatar">
+            {{ profile.avatar|default:"👨‍🏫" }}
+        </div>
+        <h1 class="display-5 fw-bold">Welcome, Teacher {{ user.last_name|default:user.username }}! 👨‍🏫</h1>
+        <p class="lead">{{ profile.subjects|default:"Mathematics, English, Science" }}</p>
+        
+        <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+            <a href="#" class="quick-action-btn btn btn-primary">
+                <i class="fas fa-plus-circle me-2"></i>Create Assignment
+            </a>
+            <a href="#" class="quick-action-btn btn btn-secondary">
+                <i class="fas fa-chart-bar me-2"></i>View Analytics
+            </a>
+            <a href="#" class="quick-action-btn btn btn-success">
+                <i class="fas fa-comments me-2"></i>Messages
+            </a>
+            <a href="#" class="quick-action-btn btn btn-warning">
+                <i class="fas fa-file-alt me-2"></i>Reports
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="container my-5">
+    <!-- Teacher Stats -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <span class="stat-value">{{ total_students|default:"45" }}</span>
+            <strong>Total Students</strong>
+            <p class="text-muted mb-0">Across all your classes</p>
+        </div>
+        <div class="stat-card">
+            <span class="stat-value">{{ active_classes|default:"3" }}</span>
+            <strong>Active Classes</strong>
+            <p class="text-muted mb-0">Currently teaching</p>
+        </div>
+        <div class="stat-card">
+            <span class="stat-value">{{ pending_grading|default:"12" }}</span>
+            <strong>Pending Grading</strong>
+            <p class="text-muted mb-0">Assignments to review</p>
+        </div>
+        <div class="stat-card">
+            <span class="stat-value">92%</span>
+            <strong>Average Attendance</strong>
+            <p class="text-muted mb-0">This week</p>
+        </div>
+    </div>
+    
+    <!-- Classrooms -->
+    <h2 class="rainbow-text mb-4"><i class="fas fa-chalkboard-teacher me-2"></i>Your Classrooms</h2>
+    <div class="row">
+        {% for classroom in classrooms %}
+        <div class="col-md-4 mb-4">
+            <div class="classroom-card">
+                <h4>{{ classroom.name }}</h4>
+                <p class="text-muted">{{ classroom.subject }} • {{ classroom.grade_level }}</p>
+                <div class="d-flex justify-content-between mb-3">
+                    <span><i class="fas fa-users me-1"></i> 15 Students</span>
+                    <span class="badge bg-success">Active</span>
+                </div>
+                <a href="#" class="btn btn-primary btn-sm w-100">
+                    <i class="fas fa-door-open me-1"></i> Enter Classroom
+                </a>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="bubble text-center">
+                <div class="feature-icon-teacher">
+                    <i class="fas fa-chalkboard"></i>
+                </div>
+                <h4>No Classrooms Yet</h4>
+                <p class="text-muted">Create your first classroom to get started!</p>
+                <a href="#" class="btn btn-primary">
+                    <i class="fas fa-plus-circle me-2"></i>Create Classroom
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <!-- Recent Assignments -->
+    <div class="row mt-5">
+        <div class="col-md-7">
+            <div class="bubble">
+                <h4 class="rainbow-text"><i class="fas fa-tasks me-2"></i>Recent Assignments</h4>
+                {% for assignment in recent_assignments %}
+                <div class="assignment-card">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-1">{{ assignment.title }}</h5>
+                            <p class="text-muted mb-2">Due: {{ assignment.due_date }}</p>
+                            <div class="progress-bar-small">
+                                <div class="progress-fill" style="width: {{ assignment.submitted|divisibleby:assignment.total|default:60 }}%"></div>
+                            </div>
+                            <small class="text-muted">{{ assignment.submitted }}/{{ assignment.total }} students submitted</small>
+                        </div>
+                        <div class="text-end">
+                            <a href="#" class="btn btn-primary btn-sm">
+                                <i class="fas fa-eye me-1"></i> View
+                            </a>
+                            <a href="#" class="btn btn-success btn-sm">
+                                <i class="fas fa-check me-1"></i> Grade
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="text-center py-4">
+                    <i class="fas fa-clipboard-list fa-3x text-muted mb-3"></i>
+                    <h5>No Assignments Yet</h5>
+                    <p class="text-muted">Create your first assignment for your students!</p>
+                    <a href="#" class="btn btn-primary">
+                        <i class="fas fa-plus me-2"></i>Create Assignment
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <div class="col-md-5">
+            <!-- Top Students -->
+            <div class="bubble">
+                <h4 class="rainbow-text"><i class="fas fa-star me-2"></i>Top Performing Students</h4>
+                <div class="student-list">
+                    {% for student in students %}
+                    <div class="student-item">
+                        <div class="student-avatar">
+                            {{ student.profile.avatar|default:"👦" }}
+                        </div>
+                        <div class="flex-grow-1">
+                            <strong>{{ student.get_full_name|default:student.username }}</strong>
+                            <div class="progress-bar-small">
+                                <div class="progress-fill" style="width: 85%"></div>
+                            </div>
+                            <small class="text-muted">Average: 92%</small>
+                        </div>
+                        <span class="badge bg-success">Top 5%</span>
+                    </div>
+                    {% empty %}
+                    <div class="text-center py-4">
+                        <i class="fas fa-user-graduate fa-3x text-muted mb-3"></i>
+                        <h5>No Students Yet</h5>
+                        <p class="text-muted">Students will appear here once they join your classes.</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <!-- Quick Actions -->
+            <div class="bubble mt-4">
+                <h4 class="rainbow-text"><i class="fas fa-bolt me-2"></i>Quick Actions</h4>
+                <div class="d-grid gap-2">
+                    <a href="#" class="btn btn-outline-primary">
+                        <i class="fas fa-video me-2"></i> Schedule Live Class
+                    </a>
+                    <a href="#" class="btn btn-outline-success">
+                        <i class="fas fa-question-circle me-2"></i> Create Quiz
+                    </a>
+                    <a href="#" class="btn btn-outline-warning">
+                        <i class="fas fa-chart-pie me-2"></i> Generate Report
+                    </a>
+                    <a href="#" class="btn btn-outline-info">
+                        <i class="fas fa-envelope me-2"></i> Send Announcement
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Add interactive features for teacher dashboard
+    document.addEventListener('DOMContentLoaded', function() {
+        // Make classroom cards clickable
+        const classroomCards = document.querySelectorAll('.classroom-card');
+        classroomCards.forEach(card => {
+            card.style.cursor = 'pointer';
+            card.addEventListener('click', function(e) {
+                if (!e.target.closest('a, button')) {
+                    const enterBtn = this.querySelector('a.btn');
+                    if (enterBtn) {
+                        enterBtn.click();
+                    }
+                }
+            });
+        });
+        
+        // Add student search functionality
+        const studentSearch = document.createElement('input');
+        studentSearch.type = 'text';
+        studentSearch.className = 'form-control mb-3';
+        studentSearch.placeholder = '🔍 Search students...';
+        
+        const studentList = document.querySelector('.student-list');
+        if (studentList) {
+            studentList.parentElement.insertBefore(studentSearch, studentList);
+            
+            studentSearch.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                const studentItems = studentList.querySelectorAll('.student-item');
+                
+                studentItems.forEach(item => {
+                    const studentName = item.querySelector('strong').textContent.toLowerCase();
+                    if (studentName.includes(searchTerm) || searchTerm === '') {
+                        item.style.display = 'flex';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        }
+        
+        // Add assignment reminder
+        const pendingAssignments = {{ pending_grading|default:"12" }};
+        if (pendingAssignments > 0) {
+            setTimeout(() => {
+                const reminder = document.createElement('div');
+                reminder.className = 'alert alert-info alert-dismissible fade show bubble';
+                reminder.innerHTML = `
+                    <i class="fas fa-bell me-2"></i>
+                    <strong>Reminder:</strong> You have ${pendingAssignments} assignments pending grading!
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                `;
+                document.querySelector('.container').insertBefore(reminder, document.querySelector('.container').firstChild);
+            }, 2000);
+        }
+    });
+</script>
+{% endblock %}

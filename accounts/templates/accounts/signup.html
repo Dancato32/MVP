@@ -1,0 +1,352 @@
+<!-- accounts/templates/accounts/signup.html -->
+{% extends 'base.html' %}
+
+{% block title %}Sign Up - Join the Fun! 🤖 | NEXA AI{% endblock %}
+
+{% block extra_css %}
+<style>
+    .signup-hero {
+        background: linear-gradient(135deg, #ff9a3c, #ffd93d);
+        color: white;
+        padding: 40px 0;
+        border-radius: 0 0 40px 40px;
+        text-align: center;
+    }
+    
+    .signup-card {
+        background: white;
+        border-radius: 35px;
+        padding: 40px;
+        margin: -30px auto 40px;
+        border: 6px solid #4a6fff;
+        box-shadow: 0 20px 60px rgba(74, 111, 255, 0.3);
+        max-width: 600px;
+        position: relative;
+        z-index: 10;
+    }
+    
+    /* ... (keep all your existing CSS) ... */
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="signup-hero">
+    <div class="container">
+        <h1 class="display-4 fw-bold">Join the Learning Adventure! 🚀</h1>
+        <p class="lead fs-3">Create your free account and start having fun with learning!</p>
+        <div class="emoji-list mt-3">
+            <span class="emoji floating">🤖</span>
+            <span class="emoji floating">🎮</span>
+            <span class="emoji floating">🏆</span>
+            <span class="emoji floating">✨</span>
+            <span class="emoji floating">📚</span>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Main Signup Card -->
+    <div class="signup-card">
+        <h2 class="text-center rainbow-text mb-3">Create Your Super Account! 🦸</h2>
+        <p class="text-center mb-4">Fill in the form below to start your learning journey!</p>
+        
+        <!-- Form Errors -->
+        {% if form.errors %}
+        <div class="error-message animate__animated animate__shakeX">
+            <i class="fas fa-exclamation-triangle"></i>
+            <div>
+                <strong>Oops! Let's fix this:</strong>
+                <ul class="mb-0 mt-2">
+                    {% for field, errors in form.errors.items %}
+                        {% for error in errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        {% endif %}
+        
+        <!-- Signup Form -->
+        <form method="post" id="signupForm">
+            {% csrf_token %}
+            
+            <!-- User Type Selection - REQUIRED -->
+            <div class="form-group-animated mb-4">
+                <label class="form-label-fun mb-3">
+                    <span class="emoji-field">👤</span> Who are you?
+                </label>
+                <div class="user-type-selection">
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label class="user-type-option">
+                                <input type="radio" name="user_type" value="student" class="d-none" required>
+                                <div class="user-type-card">
+                                    <div class="user-type-icon">👦</div>
+                                    <h5>Student</h5>
+                                    <p>I want to learn and grow!</p>
+                                </div>
+                            </label>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="user-type-option">
+                                <input type="radio" name="user_type" value="teacher" class="d-none" required>
+                                <div class="user-type-card">
+                                    <div class="user-type-icon">👨‍🏫</div>
+                                    <h5>Teacher</h5>
+                                    <p>I want to teach and guide!</p>
+                                </div>
+                            </label>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="user-type-option">
+                                <input type="radio" name="user_type" value="parent" class="d-none" required>
+                                <div class="user-type-card">
+                                    <div class="user-type-icon">👨‍👩‍👧‍👦</div>
+                                    <h5>Parent</h5>
+                                    <p>I want to support my child!</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Basic Information -->
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group-animated">
+                        <label for="id_first_name" class="form-label-fun">
+                            <span class="emoji-field">👤</span> First Name
+                        </label>
+                        {{ form.first_name }}
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group-animated">
+                        <label for="id_last_name" class="form-label-fun">
+                            <span class="emoji-field">👤</span> Last Name
+                        </label>
+                        {{ form.last_name }}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Username Field -->
+            <div class="form-group-animated">
+                <label for="id_username" class="form-label-fun">
+                    <span class="emoji-field">👤</span> Your Super Username
+                </label>
+                {{ form.username }}
+                <div id="usernameFeedback" class="strength-text"></div>
+            </div>
+            
+            <!-- Email Field -->
+            <div class="form-group-animated">
+                <label for="id_email" class="form-label-fun">
+                    <span class="emoji-field">📧</span> Email Address
+                </label>
+                {{ form.email }}
+            </div>
+            
+            <!-- Password Field -->
+            <div class="form-group-animated">
+                <label for="id_password1" class="form-label-fun">
+                    <span class="emoji-field">🔐</span> Create a Secret Password
+                </label>
+                {{ form.password1 }}
+                <div class="password-strength">
+                    <div class="strength-bar" id="passwordStrengthBar"></div>
+                </div>
+                <div id="passwordStrengthText" class="strength-text"></div>
+            </div>
+            
+            <!-- Password Confirmation -->
+            <div class="form-group-animated">
+                <label for="id_password2" class="form-label-fun">
+                    <span class="emoji-field">✅</span> Confirm Your Password
+                </label>
+                {{ form.password2 }}
+                <div id="passwordMatchText" class="strength-text"></div>
+            </div>
+            
+            <!-- User Type Specific Fields (initially hidden) -->
+            <div id="studentFields" class="user-type-fields" style="display: none;">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group-animated">
+                            <label for="id_grade_level" class="form-label-fun">
+                                <span class="emoji-field">🎓</span> Grade Level
+                            </label>
+                            {{ form.grade_level }}
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group-animated">
+                            <label for="id_parent_email" class="form-label-fun">
+                                <span class="emoji-field">👨‍👩‍👧‍👦</span> Parent's Email (Optional)
+                            </label>
+                            {{ form.parent_email }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="teacherFields" class="user-type-fields" style="display: none;">
+                <div class="form-group-animated">
+                    <label for="id_subjects" class="form-label-fun">
+                        <span class="emoji-field">📚</span> Subjects You Teach
+                    </label>
+                    {{ form.subjects }}
+                </div>
+                <div class="form-group-animated">
+                    <label for="id_teacher_id" class="form-label-fun">
+                        <span class="emoji-field">🆔</span> Teacher ID (Optional)
+                    </label>
+                    {{ form.teacher_id }}
+                </div>
+            </div>
+            
+            <div id="parentFields" class="user-type-fields" style="display: none;">
+                <div class="form-group-animated">
+                    <label for="id_phone" class="form-label-fun">
+                        <span class="emoji-field">📱</span> Phone Number
+                    </label>
+                    {{ form.phone }}
+                </div>
+            </div>
+            
+            <!-- Terms and Conditions -->
+            <div class="terms-check">
+                <input type="checkbox" id="terms" name="terms" required>
+                <label for="terms">
+                    <strong>I agree to be awesome! 🤝</strong><br>
+                    I promise to be kind, have fun learning, and follow the 
+                    <a href="#" class="text-primary">Super Student Rules</a>. 
+                    I also agree to the 
+                    <a href="#" class="text-primary">Privacy Policy</a>.
+                </label>
+            </div>
+            
+            <!-- Submit Button -->
+            <button type="submit" class="btn-signup" id="submitBtn">
+                <i class="fas fa-rocket"></i>
+                <span>Blast Off to Learning!</span>
+            </button>
+        </form>
+        
+        <!-- Login Link -->
+        <div class="text-center mt-4">
+            <p class="mb-2">
+                <span class="emoji">🎯</span>
+                Already have an account? 
+                <a href="{% url 'login' %}" class="text-primary fw-bold">
+                    <i class="fas fa-sign-in-alt me-1"></i>Login here
+                </a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // User type selection
+    document.addEventListener('DOMContentLoaded', function() {
+        // Hide all user type specific fields initially
+        document.querySelectorAll('.user-type-fields').forEach(function(field) {
+            field.style.display = 'none';
+        });
+        
+        // Add click event to user type options
+        document.querySelectorAll('.user-type-option').forEach(function(option) {
+            option.addEventListener('click', function() {
+                // Remove selected class from all options
+                document.querySelectorAll('.user-type-option').forEach(function(opt) {
+                    opt.querySelector('.user-type-card').classList.remove('selected');
+                });
+                
+                // Add selected class to clicked option
+                this.querySelector('.user-type-card').classList.add('selected');
+                
+                // Show/hide fields based on selection
+                const userType = this.querySelector('input').value;
+                document.querySelectorAll('.user-type-fields').forEach(function(field) {
+                    field.style.display = 'none';
+                });
+                
+                if (userType === 'student') {
+                    document.getElementById('studentFields').style.display = 'block';
+                } else if (userType === 'teacher') {
+                    document.getElementById('teacherFields').style.display = 'block';
+                } else if (userType === 'parent') {
+                    document.getElementById('parentFields').style.display = 'block';
+                }
+                
+                // Update form validation
+                validateForm();
+            });
+        });
+        
+        // Form validation
+        function validateForm() {
+            const userTypeSelected = document.querySelector('input[name="user_type"]:checked');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            if (userTypeSelected) {
+                submitBtn.disabled = false;
+            } else {
+                submitBtn.disabled = true;
+            }
+        }
+        
+        // Add custom CSS for user type selection
+        const style = document.createElement('style');
+        style.textContent = `
+            .user-type-card {
+                background: #f8fcff;
+                border: 3px solid #e6f7ff;
+                border-radius: 20px;
+                padding: 20px;
+                text-align: center;
+                cursor: pointer;
+                transition: all 0.3s;
+                height: 100%;
+            }
+            
+            .user-type-card:hover {
+                transform: translateY(-5px);
+                border-color: #4a6fff;
+                box-shadow: 0 10px 20px rgba(74, 111, 255, 0.1);
+            }
+            
+            .user-type-card.selected {
+                background: linear-gradient(135deg, #f0fff9, #e6f7ff);
+                border-color: #00d4aa;
+                transform: translateY(-5px);
+                box-shadow: 0 10px 20px rgba(0, 212, 170, 0.2);
+            }
+            
+            .user-type-icon {
+                font-size: 3rem;
+                margin-bottom: 10px;
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Password strength check
+        const password1 = document.getElementById('id_password1');
+        if (password1) {
+            password1.addEventListener('input', checkPasswordStrength);
+        }
+        
+        const password2 = document.getElementById('id_password2');
+        if (password2) {
+            password2.addEventListener('input', checkPasswordMatch);
+        }
+    });
+    
+    // ... (keep your existing JavaScript functions) ...
+</script>
+{% endblock %}

@@ -1,0 +1,459 @@
+<!-- accounts/templates/accounts/profile.html -->
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Profile | NEXA AI{% endblock %}
+
+{% block extra_css %}
+<style>
+    .profile-hero {
+        background: linear-gradient(135deg, #6c63ff, #4a6fff);
+        color: white;
+        padding: 40px 0;
+        border-radius: 0 0 40px 40px;
+        text-align: center;
+    }
+    
+    .profile-card {
+        background: white;
+        border-radius: 30px;
+        padding: 40px;
+        margin: -30px auto 40px;
+        border: 5px solid #ffd93d;
+        box-shadow: 0 20px 60px rgba(108, 99, 255, 0.2);
+        max-width: 800px;
+        position: relative;
+    }
+    
+    .profile-header {
+        text-align: center;
+        margin-bottom: 40px;
+        position: relative;
+    }
+    
+    .avatar-large {
+        font-size: 5rem;
+        width: 120px;
+        height: 120px;
+        background: linear-gradient(135deg, #ff9a3c, #ffd93d);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        border: 5px solid white;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+    
+    .user-badge {
+        display: inline-block;
+        padding: 8px 20px;
+        border-radius: 50px;
+        font-weight: bold;
+        margin-top: 10px;
+        font-size: 0.9rem;
+    }
+    
+    .badge-student {
+        background: linear-gradient(135deg, #4a6fff, #6c63ff);
+        color: white;
+    }
+    
+    .badge-teacher {
+        background: linear-gradient(135deg, #00d4aa, #00b894);
+        color: white;
+    }
+    
+    .badge-parent {
+        background: linear-gradient(135deg, #ff9a3c, #ff7675);
+        color: white;
+    }
+    
+    .badge-admin {
+        background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+        color: white;
+    }
+    
+    .profile-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 20px;
+        margin: 30px 0;
+    }
+    
+    .stat-card {
+        background: #f8fcff;
+        border: 3px solid #e6f7ff;
+        border-radius: 20px;
+        padding: 20px;
+        text-align: center;
+        transition: all 0.3s;
+    }
+    
+    .stat-card:hover {
+        transform: translateY(-5px);
+        border-color: #4a6fff;
+        box-shadow: 0 10px 20px rgba(74, 111, 255, 0.1);
+    }
+    
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: #4a6fff;
+        margin-bottom: 5px;
+    }
+    
+    .stat-label {
+        color: #666;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    
+    .info-card {
+        background: white;
+        border: 3px solid #f0f9ff;
+        border-radius: 20px;
+        padding: 25px;
+        margin-bottom: 20px;
+        transition: all 0.3s;
+    }
+    
+    .info-card:hover {
+        border-color: #4a6fff;
+        transform: translateY(-2px);
+    }
+    
+    .info-title {
+        color: #4a6fff;
+        font-weight: bold;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .info-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 2px dashed #f0f9ff;
+    }
+    
+    .info-item:last-child {
+        border-bottom: none;
+    }
+    
+    .info-label {
+        color: #666;
+        font-weight: 600;
+    }
+    
+    .info-value {
+        color: #333;
+        font-weight: 500;
+    }
+    
+    .btn-edit {
+        background: linear-gradient(135deg, #00d4aa, #4a6fff);
+        border: none;
+        border-radius: 50px;
+        padding: 12px 30px;
+        color: white;
+        font-weight: bold;
+        transition: all 0.3s;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .btn-edit:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 212, 170, 0.3);
+    }
+    
+    .progress-bar-custom {
+        height: 10px;
+        background: #e6f7ff;
+        border-radius: 5px;
+        overflow: hidden;
+        margin-top: 10px;
+    }
+    
+    .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #00d4aa, #4a6fff);
+        border-radius: 5px;
+        transition: width 0.5s ease;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="profile-hero">
+    <div class="container">
+        <h1 class="display-4 fw-bold">My Profile 🎯</h1>
+        <p class="lead fs-3">Welcome back, {{ user.username }}!</p>
+        <div class="emoji-list mt-3">
+            <span class="emoji floating">🌟</span>
+            <span class="emoji floating">📊</span>
+            <span class="emoji floating">🎮</span>
+            <span class="emoji floating">🏆</span>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Main Profile Card -->
+    <div class="profile-card">
+        <!-- Profile Header -->
+        <div class="profile-header">
+            <div class="avatar-large">
+                {% if user.profile.avatar %}
+                    {{ user.profile.avatar }}
+                {% else %}
+                    👤
+                {% endif %}
+            </div>
+            <h2 class="mb-2">{{ user.get_full_name|default:user.username }}</h2>
+            <p class="text-muted mb-2">@{{ user.username }}</p>
+            
+            <!-- User Type Badge -->
+            {% if user.profile %}
+                {% if user.profile.user_type == 'student' %}
+                    <span class="user-badge badge-student">
+                        👦 Student
+                    </span>
+                {% elif user.profile.user_type == 'teacher' %}
+                    <span class="user-badge badge-teacher">
+                        👨‍🏫 Teacher
+                    </span>
+                {% elif user.profile.user_type == 'parent' %}
+                    <span class="user-badge badge-parent">
+                        👨‍👩‍👧‍👦 Parent
+                    </span>
+                {% elif user.profile.user_type == 'admin' %}
+                    <span class="user-badge badge-admin">
+                        ⚙️ Administrator
+                    </span>
+                {% endif %}
+            {% endif %}
+        </div>
+        
+        <!-- Profile Stats -->
+        <div class="profile-stats">
+            <div class="stat-card">
+                <div class="stat-number">🎯</div>
+                <div class="stat-label">Learning Streak</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">🏆</div>
+                <div class="stat-label">Badges Earned</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">📚</div>
+                <div class="stat-label">Courses Completed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">⭐</div>
+                <div class="stat-label">Total Points</div>
+            </div>
+        </div>
+        
+        <div class="row">
+            <!-- Personal Information -->
+            <div class="col-md-6 mb-4">
+                <div class="info-card">
+                    <h4 class="info-title">
+                        <i class="fas fa-user-circle"></i>
+                        Personal Information
+                    </h4>
+                    <div class="info-item">
+                        <span class="info-label">Full Name:</span>
+                        <span class="info-value">{{ user.get_full_name|default:"Not set" }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Email:</span>
+                        <span class="info-value">{{ user.email }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Username:</span>
+                        <span class="info-value">@{{ user.username }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Member Since:</span>
+                        <span class="info-value">{{ user.date_joined|date:"F d, Y" }}</span>
+                    </div>
+                    
+                    {% if user.profile.grade_level %}
+                    <div class="info-item">
+                        <span class="info-label">Grade Level:</span>
+                        <span class="info-value">{{ user.profile.get_grade_level_display }}</span>
+                    </div>
+                    {% endif %}
+                    
+                    {% if user.profile.phone %}
+                    <div class="info-item">
+                        <span class="info-label">Phone:</span>
+                        <span class="info-value">{{ user.profile.phone }}</span>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="text-center mt-4">
+                        <a href="#" class="btn-edit">
+                            <i class="fas fa-edit"></i>
+                            Edit Profile
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Account Details -->
+            <div class="col-md-6 mb-4">
+                <div class="info-card">
+                    <h4 class="info-title">
+                        <i class="fas fa-shield-alt"></i>
+                        Account Details
+                    </h4>
+                    <div class="info-item">
+                        <span class="info-label">Account Type:</span>
+                        <span class="info-value">
+                            {% if user.profile.user_type == 'student' %}
+                                👦 Student Account
+                            {% elif user.profile.user_type == 'teacher' %}
+                                👨‍🏫 Teacher Account
+                            {% elif user.profile.user_type == 'parent' %}
+                                👨‍👩‍👧‍👦 Parent Account
+                            {% elif user.profile.user_type == 'admin' %}
+                                ⚙️ Administrator
+                            {% endif %}
+                        </span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Account Status:</span>
+                        <span class="info-value text-success">
+                            <i class="fas fa-check-circle"></i> Active
+                        </span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Last Login:</span>
+                        <span class="info-value">{{ user.last_login|date:"F d, Y H:i" }}</span>
+                    </div>
+                    
+                    {% if user.profile.subjects %}
+                    <div class="info-item">
+                        <span class="info-label">Subjects:</span>
+                        <span class="info-value">{{ user.profile.subjects }}</span>
+                    </div>
+                    {% endif %}
+                    
+                    {% if user.profile.teacher_id %}
+                    <div class="info-item">
+                        <span class="info-label">Teacher ID:</span>
+                        <span class="info-value">{{ user.profile.teacher_id }}</span>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="progress-section mt-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="info-label">Profile Completion</span>
+                            <span class="info-value">85%</span>
+                        </div>
+                        <div class="progress-bar-custom">
+                            <div class="progress-fill" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quick Actions -->
+        <div class="info-card">
+            <h4 class="info-title">
+                <i class="fas fa-bolt"></i>
+                Quick Actions
+            </h4>
+            <div class="row">
+                <div class="col-md-3 col-6 mb-3">
+                    <!-- Dynamic Dashboard Link -->
+                    {% if user.profile.user_type == 'student' %}
+                        <a href="{% url 'student_dashboard' %}" class="btn btn-outline-primary w-100 py-3">
+                    {% elif user.profile.user_type == 'teacher' %}
+                        <a href="{% url 'teacher_dashboard' %}" class="btn btn-outline-primary w-100 py-3">
+                    {% elif user.profile.user_type == 'parent' %}
+                        <a href="{% url 'parent_dashboard' %}" class="btn btn-outline-primary w-100 py-3">
+                    {% elif user.profile.user_type == 'admin' or user.is_superuser %}
+                        <a href="{% url 'admin_dashboard' %}" class="btn btn-outline-primary w-100 py-3">
+                    {% else %}
+                        <a href="/" class="btn btn-outline-primary w-100 py-3">
+                    {% endif %}
+                        <i class="fas fa-tachometer-alt fa-2x mb-2"></i>
+                        <br>
+                        Dashboard
+                    </a>
+                </div>
+                <div class="col-md-3 col-6 mb-3">
+                    <a href="#" class="btn btn-outline-success w-100 py-3">
+                        <i class="fas fa-gamepad fa-2x mb-2"></i>
+                        <br>
+                        Play Games
+                    </a>
+                </div>
+                <div class="col-md-3 col-6 mb-3">
+                    <a href="#" class="btn btn-outline-warning w-100 py-3">
+                        <i class="fas fa-trophy fa-2x mb-2"></i>
+                        <br>
+                        View Badges
+                    </a>
+                </div>
+                <div class="col-md-3 col-6 mb-3">
+                    <a href="{% url 'logout' %}" class="btn btn-outline-danger w-100 py-3">
+                        <i class="fas fa-sign-out-alt fa-2x mb-2"></i>
+                        <br>
+                        Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add animation to stats
+        const statNumbers = document.querySelectorAll('.stat-number');
+        statNumbers.forEach((stat, index) => {
+            setTimeout(() => {
+                stat.style.transform = 'scale(1.1)';
+                setTimeout(() => {
+                    stat.style.transform = 'scale(1)';
+                }, 300);
+            }, index * 100);
+        });
+        
+        // Add hover effects to info cards
+        const infoCards = document.querySelectorAll('.info-card');
+        infoCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+        
+        // Progress bar animation
+        const progressFill = document.querySelector('.progress-fill');
+        if (progressFill) {
+            setTimeout(() => {
+                progressFill.style.width = progressFill.style.width;
+            }, 500);
+        }
+    });
+</script>
+{% endblock %}

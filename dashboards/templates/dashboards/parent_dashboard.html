@@ -1,0 +1,893 @@
+<!-- dashboards/templates/dashboards/parent_dashboard.html -->
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Parent Dashboard 👨‍👩‍👧‍👦 | NEXA AI{% endblock %}
+
+{% block extra_css %}
+<style>
+    :root {
+        --primary-gradient: linear-gradient(135deg, #ff9a3c, #ffd93d);
+        --primary-color: #ff9a3c;
+        --success-color: #00d4aa;
+        --info-color: #36b9ff;
+        --warning-color: #ffd93d;
+        --danger-color: #ff6b9d;
+    }
+    
+    .dashboard-hero {
+        background: var(--primary-gradient);
+        color: white;
+        padding: 60px 0 40px;
+        border-radius: 0 0 40px 40px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .dashboard-hero::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+        background-size: 50px 50px;
+        animation: float 20s linear infinite;
+    }
+    
+    @keyframes float {
+        0% { transform: translate(0, 0) rotate(0deg); }
+        100% { transform: translate(-50px, -50px) rotate(360deg); }
+    }
+    
+    .parent-avatar {
+        font-size: 4rem;
+        margin-bottom: 20px;
+        display: inline-block;
+        background: white;
+        color: var(--primary-color);
+        border-radius: 50%;
+        padding: 25px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        position: relative;
+        z-index: 1;
+        transition: all 0.3s ease;
+        border: 5px solid rgba(255,255,255,0.3);
+    }
+    
+    .parent-avatar:hover {
+        transform: scale(1.05) rotate(5deg);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+    
+    .stat-card {
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 20px;
+        margin: 10px;
+        border: 2px solid rgba(255,255,255,0.3);
+        transition: all 0.3s ease;
+        position: relative;
+        z-index: 1;
+        overflow: hidden;
+    }
+    
+    .stat-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: var(--primary-gradient);
+    }
+    
+    .stat-card:hover {
+        transform: translateY(-5px);
+        background: rgba(255, 255, 255, 0.3);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    
+    .child-card {
+        background: white;
+        border-radius: 25px;
+        padding: 30px;
+        margin: 25px 0;
+        border: 3px solid #fff5eb;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+    
+    .child-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: var(--primary-gradient);
+    }
+    
+    .child-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        border-color: var(--primary-color);
+        box-shadow: 0 20px 50px rgba(255, 154, 60, 0.3);
+    }
+    
+    .child-avatar {
+        font-size: 3.5rem;
+        margin-bottom: 20px;
+        display: inline-block;
+        padding: 20px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #e6f7ff, #f0f9ff);
+        color: var(--info-color);
+        box-shadow: 0 8px 20px rgba(54, 185, 255, 0.2);
+    }
+    
+    .progress-circle-parent {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: conic-gradient(var(--success-color) calc(var(--progress) * 1%), #f0f9ff 0%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        position: relative;
+        box-shadow: 0 8px 25px rgba(0, 212, 170, 0.2);
+    }
+    
+    .progress-circle-parent::before {
+        content: '';
+        position: absolute;
+        width: 90px;
+        height: 90px;
+        background: white;
+        border-radius: 50%;
+        box-shadow: inset 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .progress-circle-parent span {
+        position: relative;
+        z-index: 1;
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: var(--success-color);
+        text-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    
+    .activity-timeline {
+        position: relative;
+        padding-left: 40px;
+    }
+    
+    .activity-timeline::before {
+        content: '';
+        position: absolute;
+        left: 16px;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background: linear-gradient(to bottom, var(--primary-color), var(--success-color));
+        border-radius: 2px;
+    }
+    
+    .activity-item {
+        position: relative;
+        padding: 20px;
+        margin-bottom: 20px;
+        background: white;
+        border-radius: 15px;
+        border-left: 5px solid var(--info-color);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        transition: all 0.3s ease;
+        border: 1px solid #f0f9ff;
+    }
+    
+    .activity-item:hover {
+        transform: translateX(5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        border-left-color: var(--primary-color);
+    }
+    
+    .activity-item::before {
+        content: '';
+        position: absolute;
+        left: -33px;
+        top: 25px;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: white;
+        border: 4px solid var(--info-color);
+        box-shadow: 0 0 0 5px white;
+    }
+    
+    .notification-badge {
+        position: absolute;
+        top: -12px;
+        right: -12px;
+        background: var(--danger-color);
+        color: white;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.9rem;
+        font-weight: 800;
+        box-shadow: 0 5px 15px rgba(255, 107, 157, 0.4);
+        animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+        100% { transform: scale(1); }
+    }
+    
+    .subject-card {
+        background: white;
+        border-radius: 18px;
+        padding: 20px;
+        margin: 15px 0;
+        border: 2px solid #e6f7ff;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .subject-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 8px;
+        background: var(--primary-gradient);
+    }
+    
+    .subject-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    }
+    
+    .subject-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        background: linear-gradient(135deg, #e6f7ff, #f0f9ff);
+        color: var(--info-color);
+        margin-right: 15px;
+    }
+    
+    .action-btn {
+        background: white;
+        border: none;
+        padding: 15px;
+        border-radius: 15px;
+        text-align: left;
+        transition: all 0.3s ease;
+        border: 2px solid #f0f9ff;
+        width: 100%;
+        margin-bottom: 10px;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .action-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+        transition: 0.5s;
+    }
+    
+    .action-btn:hover::before {
+        left: 100%;
+    }
+    
+    .action-btn:hover {
+        transform: translateX(10px);
+        border-color: var(--primary-color);
+        box-shadow: 0 10px 25px rgba(255, 154, 60, 0.2);
+    }
+    
+    .assessment-alert {
+        background: linear-gradient(135deg, #f8f9ff, #eef2ff);
+        border: none;
+        border-left: 5px solid var(--info-color);
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 15px;
+        transition: all 0.3s ease;
+    }
+    
+    .assessment-alert:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    
+    .empty-state {
+        padding: 50px 20px;
+        text-align: center;
+        color: #6c757d;
+    }
+    
+    .empty-state-icon {
+        font-size: 4rem;
+        margin-bottom: 20px;
+        opacity: 0.5;
+    }
+    
+    .glow-text {
+        text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    
+    .sparkle {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background: white;
+        border-radius: 50%;
+        animation: sparkle 1.5s infinite;
+    }
+    
+    @keyframes sparkle {
+        0%, 100% { opacity: 0; transform: scale(0); }
+        50% { opacity: 1; transform: scale(1); }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="dashboard-hero">
+    <div class="container">
+        <div class="parent-avatar">
+            <i class="fas fa-user-friends"></i>
+        </div>
+        <h1 class="glow-text">Welcome back, {{ parent.first_name }} {{ parent.last_name }}! 👨‍👩‍👧‍👦</h1>
+        <p class="lead glow-text">Monitoring {{ children.count }} child{% if children.count > 1 %}ren{% endif %}'s learning journey</p>
+        
+        <div class="row mt-5">
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-card">
+                    <i class="fas fa-book-open fa-2x mb-3"></i>
+                    <h2 class="mb-0">{{ total_lessons_completed|default:"0" }}</h2>
+                    <p class="mb-0">Lessons Completed</p>
+                    <small class="text-white-80">+{{ new_lessons_today|default:"0" }} today</small>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-card">
+                    <i class="fas fa-chart-line fa-2x mb-3"></i>
+                    <h2 class="mb-0">{{ average_score|default:"0" }}%</h2>
+                    <p class="mb-0">Average Score</p>
+                    <small class="text-white-80">↑ {{ score_trend|default:"0" }}% this week</small>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-card">
+                    <i class="fas fa-clock fa-2x mb-3"></i>
+                    <h2 class="mb-0">{{ total_study_hours|default:"0" }}</h2>
+                    <p class="mb-0">Study Hours</p>
+                    <small class="text-white-80">{{ avg_daily_hours|default:"0" }}hrs/day</small>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-card">
+                    <i class="fas fa-fire fa-2x mb-3"></i>
+                    <h2 class="mb-0">{{ streak_days|default:"0" }}</h2>
+                    <p class="mb-0">Day Streak</p>
+                    <small class="text-white-80">Keep it up! 🔥</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container py-5">
+    <!-- Children Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>Your Children 🧒👧</h2>
+                <a href="#" class="btn btn-primary btn-lg" onclick="alert('Add child feature coming soon!'); return false;">
+                    <i class="fas fa-plus mr-2"></i>Add Child
+                </a>
+            </div>
+        </div>
+        
+        {% for child in children %}
+        <div class="col-xl-3 col-lg-4 col-md-6">
+            <div class="child-card position-relative">
+                {% if child.unread_notifications > 0 %}
+                <div class="notification-badge">
+                    {{ child.unread_notifications }}
+                </div>
+                {% endif %}
+                
+                <div class="text-center">
+                    <div class="child-avatar">
+                        {% if child.gender == 'F' %}
+                        <i class="fas fa-female"></i>
+                        {% elif child.gender == 'M' %}
+                        <i class="fas fa-male"></i>
+                        {% else %}
+                        <i class="fas fa-child"></i>
+                        {% endif %}
+                    </div>
+                    <h3 class="mt-3">{{ child.name }}</h3>
+                    <span class="badge badge-pill badge-info py-2 px-3">{{ child.grade_level }}</span>
+                    
+                    <div class="progress-circle-parent mt-4" style="--progress: {{ child.progress|default:0 }}">
+                        <span>{{ child.progress|default:"0" }}%</span>
+                    </div>
+                    <p class="text-muted mb-4">Overall Progress</p>
+                    
+                    <div class="row text-center mb-4">
+                        <div class="col-4">
+                            <div class="h4 mb-1">{{ child.completed_lessons|default:"0" }}</div>
+                            <small class="text-muted">Lessons</small>
+                        </div>
+                        <div class="col-4">
+                            <div class="h4 mb-1">{{ child.average_score|default:"0" }}%</div>
+                            <small class="text-muted">Avg Score</small>
+                        </div>
+                        <div class="col-4">
+                            <div class="h4 mb-1">{{ child.streak|default:"0" }}</div>
+                            <small class="text-muted">Streak</small>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid">
+                        <a href="#" class="btn btn-primary btn-block" onclick="alert('Child dashboard coming soon!'); return false;">
+                            <i class="fas fa-chart-bar mr-2"></i>View Dashboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="empty-state">
+                <div class="empty-state-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3 class="mb-3">No Children Added Yet</h3>
+                <p class="text-muted mb-4">Add your children to start tracking their learning journey</p>
+                <a href="#" class="btn btn-primary btn-lg" onclick="alert('Add your first child - feature coming soon!'); return false;">
+                    <i class="fas fa-user-plus mr-2"></i>Add Your First Child
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Main Content -->
+    <div class="row">
+        <!-- Left Column -->
+        <div class="col-lg-8">
+            <!-- Recent Activity -->
+            <div class="card shadow-lg border-0 mb-4">
+                <div class="card-header bg-white border-0 py-4">
+                    <h3 class="card-title mb-0">
+                        <i class="fas fa-history mr-2 text-primary"></i>
+                        Recent Activity 📊
+                    </h3>
+                    <small class="text-muted">Latest updates from all children</small>
+                </div>
+                <div class="card-body">
+                    <div class="activity-timeline">
+                        {% for activity in recent_activities %}
+                        <div class="activity-item">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <span class="badge badge-primary mb-2">{{ activity.child_name }}</span>
+                                    <h5 class="mb-2">{{ activity.title }}</h5>
+                                    <p class="text-muted mb-2">{{ activity.description }}</p>
+                                </div>
+                                <div class="text-right">
+                                    <small class="text-muted d-block">{{ activity.timestamp|date:"M d, h:i A" }}</small>
+                                    {% if activity.score %}
+                                    <span class="badge {% if activity.score >= 80 %}badge-success{% elif activity.score >= 60 %}badge-warning{% else %}badge-danger{% endif %} badge-pill py-2 px-3">
+                                        {{ activity.score }}%
+                                    </span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% if activity.subject %}
+                            <span class="badge badge-info badge-pill">
+                                <i class="fas fa-book mr-1"></i>{{ activity.subject }}
+                            </span>
+                            {% endif %}
+                        </div>
+                        {% empty %}
+                        <div class="empty-state">
+                            <div class="empty-state-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h4 class="mb-3">No Recent Activity</h4>
+                            <p class="text-muted">Activities will appear here as children learn</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    
+                    {% if recent_activities %}
+                    <div class="text-center mt-4">
+                        <a href="#" class="btn btn-outline-primary btn-lg" onclick="alert('Activity log feature coming soon!'); return false;">
+                            <i class="fas fa-external-link-alt mr-2"></i>View Full Activity Log
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Subject Performance -->
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-white border-0 py-4">
+                    <h3 class="card-title mb-0">
+                        <i class="fas fa-star mr-2 text-warning"></i>
+                        Subject Performance 📚
+                    </h3>
+                    <small class="text-muted">Average scores across all children</small>
+                </div>
+                <div class="card-body">
+                    {% for subject in subject_performance %}
+                    <div class="subject-card d-flex align-items-center">
+                        <div class="subject-icon">
+                            <i class="fas {{ subject.icon }}"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h5 class="mb-0">{{ subject.name }}</h5>
+                                <strong class="text-primary">{{ subject.average_score }}%</strong>
+                            </div>
+                            <div class="progress" style="height: 12px; border-radius: 10px;">
+                                <div class="progress-bar bg-gradient-primary" 
+                                     role="progressbar" 
+                                     style="width: {{ subject.average_score }}%"
+                                     aria-valuenow="{{ subject.average_score }}" 
+                                     aria-valuemin="0" 
+                                     aria-valuemax="100">
+                                </div>
+                            </div>
+                            <small class="text-muted mt-2 d-block">
+                                {{ subject.total_lessons }} lessons completed • {{ subject.top_performer }} leads with {{ subject.top_score }}%
+                            </small>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="empty-state">
+                        <div class="empty-state-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h4 class="mb-3">No Subject Data Available</h4>
+                        <p class="text-muted">Subject performance will appear here as children complete lessons</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="col-lg-4">
+            <!-- Quick Actions -->
+            <div class="card shadow-lg border-0 mb-4">
+                <div class="card-header bg-white border-0 py-4">
+                    <h3 class="card-title mb-0">
+                        <i class="fas fa-bolt mr-2 text-warning"></i>
+                        Quick Actions ⚡
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <button class="action-btn" onclick="alert('Add child feature coming soon!'); return false;">
+                        <div class="d-flex align-items-center">
+                            <div class="rounded-circle bg-primary text-white p-3 mr-3">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-1">Add New Child</h6>
+                                <small class="text-muted">Register another child</small>
+                            </div>
+                        </div>
+                    </button>
+                    
+                    <button class="action-btn" onclick="alert('Reports feature coming soon!'); return false;">
+                        <div class="d-flex align-items-center">
+                            <div class="rounded-circle bg-success text-white p-3 mr-3">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-1">Generate Reports</h6>
+                                <small class="text-muted">Detailed progress reports</small>
+                            </div>
+                        </div>
+                    </button>
+                    
+                    <button class="action-btn" onclick="alert('Set goals feature coming soon!'); return false;">
+                        <div class="d-flex align-items-center">
+                            <div class="rounded-circle bg-warning text-white p-3 mr-3">
+                                <i class="fas fa-bullseye"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-1">Set Learning Goals</h6>
+                                <small class="text-muted">Define weekly targets</small>
+                            </div>
+                        </div>
+                    </button>
+                    
+                    <button class="action-btn position-relative" onclick="alert('Notifications feature coming soon!'); return false;">
+                        {% if total_unread_notifications > 0 %}
+                        <span class="notification-badge" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%);">
+                            {{ total_unread_notifications }}
+                        </span>
+                        {% endif %}
+                        <div class="d-flex align-items-center">
+                            <div class="rounded-circle bg-danger text-white p-3 mr-3">
+                                <i class="fas fa-bell"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-1">Notifications</h6>
+                                <small class="text-muted">
+                                    {% if total_unread_notifications > 0 %}
+                                    {{ total_unread_notifications }} unread
+                                    {% else %}
+                                    All caught up
+                                    {% endif %}
+                                </small>
+                            </div>
+                        </div>
+                    </button>
+                    
+                    <button class="action-btn" onclick="alert('Settings feature coming soon!'); return false;">
+                        <div class="d-flex align-items-center">
+                            <div class="rounded-circle bg-secondary text-white p-3 mr-3">
+                                <i class="fas fa-cog"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-1">Parent Settings</h6>
+                                <small class="text-muted">Manage preferences</small>
+                            </div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Upcoming Assessments -->
+            <div class="card shadow-lg border-0 mb-4">
+                <div class="card-header bg-white border-0 py-4">
+                    <h3 class="card-title mb-0">
+                        <i class="fas fa-calendar-alt mr-2 text-info"></i>
+                        Upcoming Assessments 📝
+                    </h3>
+                </div>
+                <div class="card-body">
+                    {% for assessment in upcoming_assessments %}
+                    <div class="assessment-alert">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <div>
+                                <span class="badge badge-warning mb-2">{{ assessment.child_name }}</span>
+                                <h6 class="mb-1">{{ assessment.title }}</h6>
+                                <small class="text-muted">{{ assessment.subject }}</small>
+                            </div>
+                            <div class="text-right">
+                                <div class="badge badge-primary py-2 px-3">
+                                    {{ assessment.date|date:"M d" }}
+                                </div>
+                            </div>
+                        </div>
+                        <p class="small mb-2">{{ assessment.description|truncatechars:80 }}</p>
+                        <div class="progress" style="height: 6px;">
+                            <div class="progress-bar bg-info" style="width: {{ assessment.preparedness }}%"></div>
+                        </div>
+                        <small class="text-muted">Preparedness: {{ assessment.preparedness }}%</small>
+                    </div>
+                    {% empty %}
+                    <div class="empty-state py-4">
+                        <div class="empty-state-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <h5 class="mb-3">No Upcoming Assessments</h5>
+                        <p class="text-muted">Check back later for scheduled tests</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Study Time Chart -->
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-white border-0 py-4">
+                    <h3 class="card-title mb-0">
+                        <i class="fas fa-chart-pie mr-2 text-success"></i>
+                        Weekly Study Time ⏰
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <canvas id="studyTimeChart" width="100%" height="200"></canvas>
+                    <div class="row text-center mt-4">
+                        <div class="col-6">
+                            <div class="h3 text-success mb-1">{{ weekly_total_hours|default:"0" }}</div>
+                            <small class="text-muted">Total Hours</small>
+                        </div>
+                        <div class="col-6">
+                            <div class="h3 text-primary mb-1">{{ avg_daily_study|default:"0" }}</div>
+                            <small class="text-muted">Daily Average</small>
+                        </div>
+                    </div>
+                    <div class="text-center mt-3">
+                        <small class="text-muted">
+                            {% if study_trend > 0 %}
+                            <i class="fas fa-arrow-up text-success mr-1"></i>Up {{ study_trend }}% from last week
+                            {% elif study_trend < 0 %}
+                            <i class="fas fa-arrow-down text-danger mr-1"></i>Down {{ study_trend|slice:"1:" }}% from last week
+                            {% else %}
+                            <i class="fas fa-minus text-muted mr-1"></i>Same as last week
+                            {% endif %}
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+<script>
+    // Study Time Chart
+    const ctx = document.getElementById('studyTimeChart').getContext('2d');
+    
+    // Generate gradient
+    const gradient = ctx.createLinearGradient(0, 0, 0, 200);
+    gradient.addColorStop(0, 'rgba(255, 154, 60, 0.8)');
+    gradient.addColorStop(1, 'rgba(255, 154, 60, 0.2)');
+    
+    const studyTimeChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+            datasets: [{
+                label: 'Study Hours',
+                data: {{ weekly_study_hours|default:"[0,0,0,0,0,0,0]"|safe }},
+                backgroundColor: gradient,
+                borderColor: '#ff9a3c',
+                borderWidth: 2,
+                borderRadius: 10,
+                borderSkipped: false,
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: {
+                        drawBorder: false,
+                        color: 'rgba(0,0,0,0.05)'
+                    },
+                    ticks: {
+                        callback: function(value) {
+                            return value + 'h';
+                        },
+                        font: {
+                            family: "'Inter', sans-serif",
+                            weight: '600'
+                        }
+                    },
+                    title: {
+                        display: true,
+                        text: 'Hours',
+                        font: {
+                            family: "'Inter', sans-serif",
+                            size: 12,
+                            weight: '600'
+                        }
+                    }
+                },
+                x: {
+                    grid: {
+                        display: false
+                    },
+                    ticks: {
+                        font: {
+                            family: "'Inter', sans-serif",
+                            weight: '600'
+                        }
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    display: false
+                },
+                tooltip: {
+                    backgroundColor: 'rgba(255,255,255,0.95)',
+                    titleColor: '#333',
+                    bodyColor: '#666',
+                    borderColor: '#ff9a3c',
+                    borderWidth: 1,
+                    cornerRadius: 10,
+                    padding: 12,
+                    displayColors: false,
+                    callbacks: {
+                        label: function(context) {
+                            return `${context.parsed.y} hours`;
+                        }
+                    }
+                }
+            },
+            interaction: {
+                intersect: false,
+                mode: 'index'
+            },
+            animation: {
+                duration: 2000,
+                easing: 'easeOutQuart'
+            }
+        }
+    });
+
+    // Add sparkle animations
+    document.addEventListener('DOMContentLoaded', function() {
+        const hero = document.querySelector('.dashboard-hero');
+        for (let i = 0; i < 20; i++) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.top = Math.random() * 100 + '%';
+            sparkle.style.animationDelay = Math.random() * 2 + 's';
+            hero.appendChild(sparkle);
+        }
+    });
+
+    // Auto-refresh every 60 seconds
+    let refreshTimer = setTimeout(function() {
+        location.reload();
+    }, 60000);
+
+    // Reset timer on user interaction
+    document.addEventListener('click', function() {
+        clearTimeout(refreshTimer);
+        refreshTimer = setTimeout(function() {
+            location.reload();
+        }, 60000);
+    });
+
+    // Smooth hover effects for cards
+    document.querySelectorAll('.child-card, .subject-card, .action-btn').forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transition = 'all 0.3s ease';
+        });
+    });
+
+    // Notification pulse animation
+    const notificationBadges = document.querySelectorAll('.notification-badge');
+    notificationBadges.forEach(badge => {
+        setInterval(() => {
+            badge.style.animation = 'none';
+            setTimeout(() => {
+                badge.style.animation = 'pulse 2s infinite';
+            }, 10);
+        }, 4000);
+    });
+</script>
+{% endblock %}

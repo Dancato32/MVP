@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}NEXA AI - Fun Learning for Kids!{% endblock %}</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts (Child-friendly) -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Animate.css for animations -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary-blue: #4a6fff;
+            --secondary-green: #00d4aa;
+            --fun-orange: #ff9a3c;
+            --happy-yellow: #ffd93d;
+            --bright-pink: #ff6b9d;
+            --ai-purple: #9d4edd;
+            --light-bg: #f0f9ff;
+            --text-dark: #2d3748;
+        }
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--light-bg);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        main {
+            flex: 1;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Comic Neue', cursive;
+            font-weight: 700;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #6a8cff 100%);
+            padding: 15px 0;
+            box-shadow: 0 4px 20px rgba(74, 111, 255, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar-brand {
+            font-family: 'Comic Neue', cursive;
+            font-weight: 800;
+            font-size: 2rem;
+            color: white !important;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            background: linear-gradient(45deg, var(--happy-yellow), white);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .navbar-brand i {
+            animation: bounce 2s infinite;
+            background: linear-gradient(45deg, var(--happy-yellow), white);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-5px) rotate(5deg); }
+            75% { transform: translateY(-5px) rotate(-5deg); }
+        }
+        
+        .nav-link {
+            color: white !important;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin: 0 8px;
+            transition: all 0.3s;
+            padding: 8px 15px !important;
+            border-radius: 20px;
+        }
+        
+        .nav-link:hover {
+            transform: translateY(-2px) scale(1.05);
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--happy-yellow) !important;
+        }
+        
+        .nav-link.active {
+            color: white !important;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.2);
+            position: relative;
+            box-shadow: 0 4px 12px rgba(255, 255, 255, 0.2);
+        }
+        
+        .nav-link.active::after {
+            content: '✨';
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            font-size: 0.8rem;
+        }
+        
+        .nav-link.ai-feature {
+            background: linear-gradient(135deg, var(--ai-purple) 0%, #7b2cbf 100%);
+            padding: 8px 20px !important;
+            border: 2px solid var(--happy-yellow);
+            animation: glow 2s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { box-shadow: 0 0 10px var(--ai-purple); }
+            to { box-shadow: 0 0 20px var(--ai-purple), 0 0 30px var(--secondary-green); }
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary-green) 0%, #00b894 100%);
+            border: none;
+            border-radius: 50px;
+            padding: 12px 30px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(0, 212, 170, 0.3);
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 212, 170, 0.4);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--fun-orange) 0%, #ff7a45 100%);
+            border: none;
+            border-radius: 50px;
+            padding: 12px 30px;
+            font-weight: 700;
+            color: white;
+        }
+        
+        .btn-ai {
+            background: linear-gradient(135deg, var(--ai-purple) 0%, #7b2cbf 100%);
+            border: none;
+            border-radius: 50px;
+            padding: 12px 30px;
+            font-weight: 700;
+            color: white;
+            box-shadow: 0 4px 15px rgba(157, 78, 221, 0.3);
+            animation: pulse 2s infinite;
+        }
+        
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .bubble {
+            background: white;
+            border-radius: 30px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 8px 30px rgba(74, 111, 255, 0.1);
+            border: 3px solid var(--primary-blue);
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        .bubble:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(74, 111, 255, 0.2);
+        }
+        
+        .bubble.ai-bubble {
+            border-color: var(--ai-purple);
+            background: linear-gradient(135deg, #f8f0ff 0%, white 100%);
+        }
+        
+        .bubble.ai-bubble::before {
+            content: '🤖 AI';
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            background: var(--ai-purple);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #6a8cff 100%);
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--secondary-green), var(--fun-orange), var(--ai-purple));
+        }
+        
+        .character {
+            font-size: 3rem;
+            animation: wave 2s infinite;
+        }
+        
+        @keyframes wave {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(10deg); }
+            75% { transform: rotate(-10deg); }
+        }
+        
+        .emoji {
+            font-size: 2rem;
+            margin: 0 5px;
+            display: inline-block;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, var(--secondary-green), var(--bright-pink));
+            border-radius: 10px;
+        }
+        
+        .card-kid {
+            border-radius: 25px;
+            border: 4px solid white;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+            box-shadow: 0 10px 40px rgba(74, 111, 255, 0.15);
+            transition: all 0.3s;
+            overflow: hidden;
+        }
+        
+        .card-kid:hover {
+            transform: translateY(-10px) scale(1.02);
+        }
+        
+        .card-kid-header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-green) 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .sticker {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: var(--happy-yellow);
+            color: var(--text-dark);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            transform: rotate(10deg);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        
+        .rainbow-text {
+            background: linear-gradient(90deg, 
+                #ff6b9d, 
+                #ff9a3c, 
+                #ffd93d, 
+                #00d4aa, 
+                #4a6fff,
+                #9d4edd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .user-role-badge {
+            display: inline-block;
+            font-size: 0.8rem;
+            padding: 2px 10px;
+            border-radius: 10px;
+            margin-left: 5px;
+            vertical-align: middle;
+            font-weight: bold;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+        
+        .badge-student { 
+            background: linear-gradient(135deg, var(--secondary-green), #00b894);
+            color: white; 
+        }
+        .badge-teacher { 
+            background: linear-gradient(135deg, var(--primary-blue), #6a8cff);
+            color: white; 
+        }
+        .badge-parent { 
+            background: linear-gradient(135deg, var(--fun-orange), #ff7a45);
+            color: white; 
+        }
+        .badge-admin { 
+            background: linear-gradient(135deg, var(--bright-pink), #ff4d8d);
+            color: white; 
+        }
+        .badge-ai {
+            background: linear-gradient(135deg, var(--ai-purple), #7b2cbf);
+            color: white;
+            animation: pulse 2s infinite;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--bright-pink);
+            color: white;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 800;
+            box-shadow: 0 3px 8px rgba(255, 107, 157, 0.4);
+            animation: pulse 1.5s infinite;
+        }
+        
+        .ai-indicator {
+            display: inline-block;
+            background: var(--ai-purple);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            margin-left: 5px;
+            vertical-align: middle;
+        }
+        
+        .messages-container {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            z-index: 9999;
+            max-width: 400px;
+        }
+        
+        .alert-message {
+            animation: slideInRight 0.5s ease;
+        }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'home' %}">
+                <i class="fas fa-robot me-2"></i>NEXA AI
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="{% url 'home' %}">
+                            <i class="fas fa-home me-1"></i>Home
+                        </a>
+                    </li>
+                    
+                    <!-- AI Features Menu -->
+                    {% if user.is_authenticated %}
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle ai-feature" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-brain me-1"></i>AI Features
+                            <span class="ai-indicator">NEW</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{% url 'assignment_generator' %}">
+                                <i class="fas fa-magic me-2 text-purple"></i>AI Assignment Generator
+                                <span class="badge bg-success float-end">✨</span>
+                            </a></li>
+                            <li><a class="dropdown-item" href="{% url 'tutor_chat' %}">
+                                <i class="fas fa-robot me-2 text-blue"></i>AI Tutor Chat
+                                <span class="badge bg-info float-end">🤖</span>
+                            </a></li>
+                            <li><a class="dropdown-item" href="{% url 'my_assignments' %}">
+                                <i class="fas fa-tasks me-2 text-green"></i>My AI Assignments
+                            </a></li>
+                            <li><a class="dropdown-item" href="{% url 'learning_analytics' %}">
+                                <i class="fas fa-chart-line me-2 text-orange"></i>Learning Analytics
+                                <span class="badge bg-warning float-end">📊</span>
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="{% url 'explain_concept' %}">
+                                <i class="fas fa-question-circle me-2 text-primary"></i>Explain a Concept
+                            </a></li>
+                        </ul>
+                    </li>
+                    {% endif %}
+                    
+                    <li class="nav-item">
+                        <a class="nav-link {% if 'about' in request.path %}active{% endif %}" href="{% url 'about' %}">
+                            <i class="fas fa-users me-1"></i>About
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if 'contact' in request.path %}active{% endif %}" href="{% url 'contact' %}">
+                            <i class="fas fa-address-book me-1"></i>Contact
+                        </a>
+                    </li>
+                    
+                    <!-- Authentication Links -->
+                    {% if user.is_authenticated %}
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-astronaut me-1"></i>
+                            {{ user.first_name|default:user.username }}
+                            {% if user.profile.user_type == 'student' %}
+                                <span class="user-role-badge badge-student">👦 Student</span>
+                            {% elif user.profile.user_type == 'teacher' %}
+                                <span class="user-role-badge badge-teacher">👨‍🏫 Teacher</span>
+                            {% elif user.profile.user_type == 'parent' %}
+                                <span class="user-role-badge badge-parent">👨‍👩‍👧‍👦 Parent</span>
+                            {% elif user.profile.user_type == 'admin' or user.is_superuser %}
+                                <span class="user-role-badge badge-admin">⚙️ Admin</span>
+                            {% endif %}
+                            
+                            <!-- Notification Badge - FIXED -->
+                            {% if user.ai_assignments.exists %}
+                                {% with total_assignments=user.ai_assignments.all %}
+                                    {% if total_assignments %}
+                                        <span class="notification-badge">{{ total_assignments|length }}</span>
+                                    {% endif %}
+                                {% endwith %}
+                            {% endif %}
+                        </a>
+                        <ul class="dropdown-menu">
+                            <!-- Dashboard Link based on user type -->
+                            <li>
+                                {% if user.profile.user_type == 'student' %}
+                                <a class="dropdown-item" href="{% url 'student_dashboard' %}">
+                                    <i class="fas fa-tachometer-alt me-2"></i>Student Dashboard
+                                    <span class="badge bg-success float-end">👦</span>
+                                </a>
+                                {% elif user.profile.user_type == 'teacher' %}
+                                <a class="dropdown-item" href="{% url 'teacher_dashboard' %}">
+                                    <i class="fas fa-tachometer-alt me-2"></i>Teacher Dashboard
+                                    <span class="badge bg-primary float-end">👨‍🏫</span>
+                                </a>
+                                {% elif user.profile.user_type == 'parent' %}
+                                <a class="dropdown-item" href="{% url 'parent_dashboard' %}">
+                                    <i class="fas fa-tachometer-alt me-2"></i>Parent Dashboard
+                                    <span class="badge bg-warning float-end">👨‍👩‍👧‍👦</span>
+                                </a>
+                                {% elif user.profile.user_type == 'admin' or user.is_superuser %}
+                                <a class="dropdown-item" href="{% url 'admin_dashboard' %}">
+                                    <i class="fas fa-tachometer-alt me-2"></i>Admin Dashboard
+                                    <span class="badge bg-danger float-end">⚙️</span>
+                                </a>
+                                {% else %}
+                                <a class="dropdown-item" href="{% url 'dashboard_redirect' %}">
+                                    <i class="fas fa-tachometer-alt me-2"></i>My Dashboard
+                                </a>
+                                {% endif %}
+                            </li>
+                            
+                            <!-- Profile and AI Links -->
+                            <li><a class="dropdown-item" href="{% url 'profile' %}">
+                                <i class="fas fa-user-circle me-2"></i>My Profile
+                            </a></li>
+                            
+                            <!-- My AI Assignments - FIXED -->
+                            {% if user.ai_assignments.exists %}
+                            <li><a class="dropdown-item" href="{% url 'my_assignments' %}">
+                                <i class="fas fa-tasks me-2 text-warning"></i>My Assignments
+                                <span class="badge bg-warning float-end">{{ user.ai_assignments.count }}</span>
+                            </a></li>
+                            {% endif %}
+                            
+                            <!-- Recent AI Sessions - FIXED -->
+                            {% if user.ai_sessions.exists %}
+                            <li><a class="dropdown-item" href="{% url 'tutor_chat' %}">
+                                <i class="fas fa-robot me-2 text-info"></i>AI Tutor Chat
+                                <span class="badge bg-info float-end">🤖</span>
+                            </a></li>
+                            {% endif %}
+                            
+                            <li><hr class="dropdown-divider"></li>
+                            
+                            <li><a class="dropdown-item text-danger" href="{% url 'logout' %}">
+                                <i class="fas fa-sign-out-alt me-2"></i>Logout
+                            </a></li>
+                        </ul>
+                    </li>
+                    {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link {% if 'login' in request.path %}active{% endif %}" href="{% url 'login' %}">
+                            <i class="fas fa-sign-in-alt me-1"></i>Login
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-ai ms-2 pulse" href="{% url 'signup' %}">
+                            <i class="fas fa-user-plus me-1"></i>Join Free!
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Fun Header Characters -->
+    <div class="container text-center mt-4">
+        <div class="row">
+            <div class="col">
+                <span class="character floating" style="animation-delay: 0s">🤖</span>
+                <span class="character floating" style="animation-delay: 0.2s">🎓</span>
+                <span class="character floating" style="animation-delay: 0.4s">📚</span>
+                <span class="character floating" style="animation-delay: 0.6s">✨</span>
+                {% if user.is_authenticated and user.profile.user_type == 'student' %}
+                <span class="character floating" style="animation-delay: 0.8s">🏆</span>
+                {% elif user.is_authenticated and user.profile.user_type == 'teacher' %}
+                <span class="character floating" style="animation-delay: 0.8s">👨‍🏫</span>
+                {% elif user.is_authenticated and user.profile.user_type == 'parent' %}
+                <span class="character floating" style="animation-delay: 0.8s">👨‍👩‍👧‍👦</span>
+                {% endif %}
+                {% if user.is_authenticated %}
+                <span class="character floating" style="animation-delay: 1s">💡</span>
+                <span class="character floating" style="animation-delay: 1.2s">🚀</span>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- AI Features Banner (for authenticated users) -->
+        {% if user.is_authenticated %}
+        <div class="row mt-3">
+            <div class="col">
+                <div class="bubble ai-bubble">
+                    <h4 class="rainbow-text mb-3">✨ AI-Powered Learning is Here! ✨</h4>
+                    <p class="mb-2">Try our new AI features:</p>
+                    <div class="d-flex justify-content-center flex-wrap gap-2">
+                        <a href="{% url 'assignment_generator' %}" class="btn btn-primary btn-sm">
+                            <i class="fas fa-magic me-1"></i>Generate Assignments
+                        </a>
+                        <a href="{% url 'tutor_chat' %}" class="btn btn-info btn-sm text-white">
+                            <i class="fas fa-robot me-1"></i>Chat with AI Tutor
+                        </a>
+                        <a href="{% url 'learning_analytics' %}" class="btn btn-success btn-sm">
+                            <i class="fas fa-chart-line me-1"></i>View Analytics
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Messages/Alerts -->
+    {% if messages %}
+    <div class="messages-container">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show bubble alert-message mb-2" role="alert">
+            {% if message.tags == 'success' %}
+            <i class="fas fa-check-circle me-2 text-success"></i>
+            {% elif message.tags == 'error' or message.tags == 'danger' %}
+            <i class="fas fa-exclamation-circle me-2 text-danger"></i>
+            {% elif message.tags == 'warning' %}
+            <i class="fas fa-exclamation-triangle me-2 text-warning"></i>
+            {% else %}
+            <i class="fas fa-info-circle me-2 text-info"></i>
+            {% endif %}
+            <strong>{{ message.tags|title }}!</strong> {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}
+        <!-- Default content can go here -->
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5 class="mb-3">
+                        <i class="fas fa-robot me-2"></i>NEXA AI
+                    </h5>
+                    <p>Making learning fun and exciting for every child in Ghana! 🎉</p>
+                    <div class="social-links">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook fa-2x"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter fa-2x"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram fa-2x"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-youtube fa-2x"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="mb-3">For Students</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="{% url 'dashboard_redirect' %}" class="text-white text-decoration-none">🎮 Learning Games</a></li>
+                        <li><a href="{% url 'assignment_generator' %}" class="text-white text-decoration-none">🤖 AI Assignments</a></li>
+                        <li><a href="{% url 'dashboard_redirect' %}" class="text-white text-decoration-none">🏆 Achievements</a></li>
+                        <li><a href="{% url 'dashboard_redirect' %}" class="text-white text-decoration-none">🎯 Quizzes</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="mb-3">For Parents</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="{% url 'dashboard_redirect' %}" class="text-white text-decoration-none">👨‍👩‍👧‍👦 Parent Portal</a></li>
+                        <li><a href="{% url 'learning_analytics' %}" class="text-white text-decoration-none">📊 Progress Reports</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">🏫 School Info</a></li>
+                        <li><a href="#" class="text-white text-decoration-none">📱 Mobile App</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5 class="mb-3">
+                        <i class="fas fa-brain me-2"></i>AI Learning Features
+                    </h5>
+                    <p>Experience the future of education with our AI-powered tools:</p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="badge bg-gradient-primary mb-2">🤖 AI Tutor</span>
+                        <span class="badge bg-gradient-success mb-2">📝 Smart Assignments</span>
+                        <span class="badge bg-gradient-warning mb-2">📊 Learning Analytics</span>
+                        <span class="badge bg-gradient-info mb-2">💬 Instant Feedback</span>
+                    </div>
+                    {% if not user.is_authenticated %}
+                    <a href="{% url 'signup' %}" class="btn btn-ai btn-sm mt-2">
+                        <i class="fas fa-rocket me-1"></i>Try AI Features Free
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <hr class="mt-4 mb-3">
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">
+                        <i class="fas fa-heart text-danger me-1"></i>
+                        Made with love for Ghanaian students | &copy; {% now "Y" %} NEXA AI
+                    </p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <span class="emoji">🔒</span> 
+                    <a href="#" class="text-white text-decoration-none me-3">Safe Space Policy</a>
+                    <span class="emoji">👨‍🏫</span>
+                    <a href="#" class="text-white text-decoration-none me-3">Teacher Resources</a>
+                    <span class="emoji">🤖</span>
+                    <a href="{% url 'assignment_generator' %}" class="text-white text-decoration-none">AI Tools</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script>
+        // Fun animations for children
+        document.addEventListener('DOMContentLoaded', function() {
+            // Bounce emojis
+            const emojis = document.querySelectorAll('.emoji');
+            emojis.forEach(emoji => {
+                emoji.style.animation = `bounce ${1 + Math.random()}s infinite`;
+            });
+            
+            // Interactive bubbles
+            const bubbles = document.querySelectorAll('.bubble:not(.alert-message)');
+            bubbles.forEach(bubble => {
+                bubble.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 200);
+                });
+            });
+            
+            // Auto-hide alerts after 5 seconds
+            setTimeout(() => {
+                const alerts = document.querySelectorAll('.alert');
+                alerts.forEach(alert => {
+                    const bsAlert = new bootstrap.Alert(alert);
+                    bsAlert.close();
+                });
+            }, 5000);
+            
+            // Highlight active nav link
+            const currentPath = window.location.pathname;
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                const linkPath = link.getAttribute('href');
+                if (linkPath && (
+                    currentPath === linkPath || 
+                    (currentPath === '/' && linkPath === '/') ||
+                    (currentPath.includes('ai') && linkPath.includes('ai')) ||
+                    (currentPath.includes('about') && linkPath.includes('about')) ||
+                    (currentPath.includes('contact') && linkPath.includes('contact')) ||
+                    (currentPath.includes('login') && linkPath.includes('login'))
+                )) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Add welcome message for logged in users
+            {% if user.is_authenticated %}
+            console.log(`Welcome back, {{ user.first_name|default:user.username }}! 🎉`);
+            
+            // Show AI welcome if it's their first time
+            const aiWelcomeShown = localStorage.getItem('aiWelcomeShown');
+            if (!aiWelcomeShown && '{{ user.profile.user_type }}' === 'student') {
+                setTimeout(() => {
+                    const aiBanner = document.querySelector('.ai-bubble');
+                    if (aiBanner) {
+                        aiBanner.style.animation = 'pulse 2s';
+                    }
+                }, 1000);
+                localStorage.setItem('aiWelcomeShown', 'true');
+            }
+            {% endif %}
+            
+            // Add floating effect to AI features button
+            const aiButtons = document.querySelectorAll('.ai-feature, .btn-ai');
+            aiButtons.forEach(btn => {
+                btn.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px) scale(1.05)';
+                });
+                btn.addEventListener('mouseleave', function() {
+                    this.style.transform = '';
+                });
+            });
+        });
+        
+        // Fun click effects
+        document.addEventListener('click', function(e) {
+            if (e.target.tagName === 'BUTTON' || e.target.tagName === 'A' || e.target.tagName === 'SPAN') {
+                // Don't add sparkle to dropdown toggles or close buttons
+                if (e.target.classList.contains('dropdown-toggle') || 
+                    e.target.classList.contains('btn-close') ||
+                    e.target.parentElement.classList.contains('btn-close')) return;
+                
+                // Check if it's an AI feature button
+                const isAIFeature = e.target.classList.contains('ai-feature') || 
+                                   e.target.closest('.ai-feature') ||
+                                   e.target.classList.contains('btn-ai') ||
+                                   e.target.closest('.btn-ai');
+                
+                const sparkle = document.createElement('span');
+                sparkle.innerHTML = isAIFeature ? '🤖✨' : '✨';
+                sparkle.style.position = 'fixed';
+                sparkle.style.left = e.clientX + 'px';
+                sparkle.style.top = e.clientY + 'px';
+                sparkle.style.fontSize = '20px';
+                sparkle.style.pointerEvents = 'none';
+                sparkle.style.animation = 'fadeOut 1s forwards';
+                sparkle.style.zIndex = '9999';
+                document.body.appendChild(sparkle);
+                
+                setTimeout(() => {
+                    sparkle.remove();
+                }, 1000);
+            }
+        });
+        
+        // Add CSS for sparkle animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeOut {
+                0% { opacity: 1; transform: scale(1) translateY(0); }
+                100% { opacity: 0; transform: scale(2) translateY(-20px); }
+            }
+            
+            /* Improve dropdown visibility */
+            .dropdown-menu {
+                border: 3px solid var(--primary-blue);
+                border-radius: 15px;
+                overflow: hidden;
+                box-shadow: 0 10px 40px rgba(74, 111, 255, 0.2);
+            }
+            
+            .dropdown-item {
+                padding: 10px 20px;
+                transition: all 0.3s;
+                border-left: 3px solid transparent;
+            }
+            
+            .dropdown-item:hover {
+                background: linear-gradient(135deg, var(--primary-blue) 0%, #6a8cff 100%);
+                color: white;
+                transform: translateX(10px);
+                border-left-color: var(--happy-yellow);
+            }
+            
+            .dropdown-item i {
+                width: 20px;
+                text-align: center;
+            }
+            
+            .badge-gradient-primary {
+                background: linear-gradient(135deg, var(--primary-blue), #6a8cff);
+            }
+            
+            .badge-gradient-success {
+                background: linear-gradient(135deg, var(--secondary-green), #00b894);
+            }
+            
+            .badge-gradient-warning {
+                background: linear-gradient(135deg, var(--fun-orange), #ff7a45);
+            }
+            
+            .badge-gradient-info {
+                background: linear-gradient(135deg, var(--ai-purple), #7b2cbf);
+            }
+            
+            /* Loading animation for AI features */
+            .ai-loading {
+                position: relative;
+                overflow: hidden;
+            }
+            
+            .ai-loading::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+                animation: loading 1.5s infinite;
+            }
+            
+            @keyframes loading {
+                0% { left: -100%; }
+                100% { left: 100%; }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // AI Features helper
+        window.AIHelper = {
+            showLoading: function(element) {
+                element.classList.add('ai-loading');
+                element.disabled = true;
+                const originalText = element.innerHTML;
+                element.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Generating...';
+                element.dataset.originalText = originalText;
+            },
+            
+            hideLoading: function(element) {
+                element.classList.remove('ai-loading');
+                element.disabled = false;
+                if (element.dataset.originalText) {
+                    element.innerHTML = element.dataset.originalText;
+                }
+            },
+            
+            showNotification: function(message, type = 'info') {
+                const alert = document.createElement('div');
+                alert.className = `alert alert-${type} alert-dismissible fade show bubble alert-message`;
+                alert.innerHTML = `
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'} me-2"></i>
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                `;
+                
+                const container = document.querySelector('.messages-container') || document.createElement('div');
+                if (!document.querySelector('.messages-container')) {
+                    container.className = 'messages-container';
+                    document.body.appendChild(container);
+                }
+                
+                container.appendChild(alert);
+                
+                // Auto remove after 5 seconds
+                setTimeout(() => {
+                    if (alert.parentNode) {
+                        const bsAlert = new bootstrap.Alert(alert);
+                        bsAlert.close();
+                    }
+                }, 5000);
+            },
+            
+            // Assignment generator specific helper
+            setupAssignmentForm: function() {
+                const form = document.getElementById('assignmentForm');
+                if (form) {
+                    form.addEventListener('submit', function(e) {
+                        const submitBtn = form.querySelector('button[type="submit"]');
+                        if (submitBtn) {
+                            AIHelper.showLoading(submitBtn);
+                            
+                            // Simulate AI generation time
+                            setTimeout(() => {
+                                AIHelper.hideLoading(submitBtn);
+                            }, 2000);
+                        }
+                    });
+                    
+                    // Add interactive effects to form elements
+                    const inputs = form.querySelectorAll('input, select, textarea');
+                    inputs.forEach(input => {
+                        input.addEventListener('focus', function() {
+                            this.parentElement.style.transform = 'translateY(-3px)';
+                        });
+                        
+                        input.addEventListener('blur', function() {
+                            this.parentElement.style.transform = '';
+                        });
+                    });
+                    
+                    // Add animation to difficulty level selection
+                    const difficultyRadios = form.querySelectorAll('input[name="difficulty"]');
+                    difficultyRadios.forEach(radio => {
+                        radio.addEventListener('change', function() {
+                            const labels = form.querySelectorAll('.form-check-label');
+                            labels.forEach(label => {
+                                label.parentElement.style.borderColor = 'transparent';
+                            });
+                            this.closest('.form-check').style.borderColor = 'var(--ai-purple)';
+                            this.closest('.form-check').style.boxShadow = '0 5px 15px rgba(157, 78, 221, 0.2)';
+                        });
+                    });
+                }
+            }
+        };
+        
+        // Initialize AI helper when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if we're on the assignment generator page
+            if (window.location.pathname.includes('ai_assignment_generator')) {
+                AIHelper.setupAssignmentForm();
+            }
+            
+            // Role-based page effects
+            const title = document.querySelector('title');
+            const body = document.body;
+            
+            {% if user.is_authenticated %}
+                {% if user.profile.user_type == 'student' %}
+                    if (!title.textContent.includes('👦')) {
+                        title.textContent = title.textContent.replace('NEXA AI', 'NEXA AI 👦');
+                    }
+                    body.classList.add('student-theme');
+                {% elif user.profile.user_type == 'teacher' %}
+                    if (!title.textContent.includes('👨‍🏫')) {
+                        title.textContent = title.textContent.replace('NEXA AI', 'NEXA AI 👨‍🏫');
+                    }
+                    body.classList.add('teacher-theme');
+                {% elif user.profile.user_type == 'parent' %}
+                    if (!title.textContent.includes('👨‍👩‍👧‍👦')) {
+                        title.textContent = title.textContent.replace('NEXA AI', 'NEXA AI 👨‍👩‍👧‍👦');
+                    }
+                    body.classList.add('parent-theme');
+                {% elif user.profile.user_type == 'admin' or user.is_superuser %}
+                    if (!title.textContent.includes('⚙️')) {
+                        title.textContent = title.textContent.replace('NEXA AI', 'NEXA AI ⚙️');
+                    }
+                    body.classList.add('admin-theme');
+                {% endif %}
+            {% endif %}
+        });
+    </script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
