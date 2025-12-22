@@ -3,7 +3,7 @@ import os
 import torch
 from transformers import AutoTokenizer, AutoModelForCausalLM
 
-print("🧪 DIRECT MODEL TEST (No Django)")
+print(" DIRECT MODEL TEST (No Django)")
 print("=" * 60)
 
 # Your model path
@@ -12,8 +12,8 @@ print(f"📁 Checking model at: {MODEL_PATH}")
 print(f"✅ Path exists: {os.path.exists(MODEL_PATH)}")
 
 if not os.path.exists(MODEL_PATH):
-    print("❌ MODEL NOT FOUND!")
-    print("\n💡 Check: Is your model in this folder?")
+    print(" MODEL NOT FOUND!")
+    print("\n Check: Is your model in this folder?")
     print("   C:/Users/danie/NEXA_ENGINE/tinyllama-1.1b/")
     exit(1)
 
@@ -43,8 +43,8 @@ try:
         torch_dtype=torch.float32,
         low_cpu_mem_usage=True,
     )
-    print("   ✅ Model loaded")
-    print(f"   📊 Model device: {model.device}")
+    print("    Model loaded")
+    print(f"    Model device: {model.device}")
     
     # 3. Test inference
     print("\n3. Testing inference...")
@@ -71,10 +71,10 @@ try:
         
         # Decode
         response = tokenizer.decode(outputs[0], skip_special_tokens=True)
-        print(f"   🤖 Response: {response}")
+        print(f"    Response: {response}")
         
     print("\n" + "=" * 60)
-    print("🎉 MODEL WORKS PERFECTLY!")
+    print(" MODEL WORKS PERFECTLY!")
     print("=" * 60)
     print("\n✅ Your AI model is fully functional!")
     print("💡 The issue is with Django/imports, NOT the model")

@@ -1,11 +1,11 @@
-# fix_everything.py
+
 import os
 import sys
 
 print("🔧 COMPLETE AI TUTOR FIX")
 print("=" * 60)
 
-# 1. Check current directory
+
 print(f"Current: {os.getcwd()}")
 correct_path = r"C:\Users\danie\nexa-ai"
 if os.getcwd().lower() != correct_path.lower():
@@ -17,7 +17,7 @@ if os.getcwd().lower() != correct_path.lower():
 
 print("✅ In correct directory")
 
-# 2. Create ai_service.py with correct content
+
 ai_service_content = '''# tutor_api/services/ai_service.py
 import os
 import torch
@@ -147,7 +147,7 @@ if __name__ == "__main__":
         print(f"💡 Check: {ai_tutor.model_path}")
 '''
 
-# 3. Create the directory if it doesn't exist
+
 services_dir = os.path.join("tutor_api", "services")
 os.makedirs(services_dir, exist_ok=True)
 

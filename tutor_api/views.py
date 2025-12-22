@@ -8,7 +8,7 @@ import sys
 import os
 
 print("\n" + "="*60)
-print("🚀 AI TUTOR SYSTEM STARTING")
+print(" AI TUTOR SYSTEM STARTING")
 print("="*60)
 
 # ========== AI IMPORT ==========
@@ -22,7 +22,7 @@ if project_root not in sys.path:
 try:
     from .services.ai_service import ai_tutor
     AI_AVAILABLE = True
-    print("✅ AI Tutor imported successfully!")
+    print(" AI Tutor imported successfully!")
     
     if ai_tutor.model:
         print("   Model: LOADED AND READY")
@@ -30,11 +30,11 @@ try:
         print("   Model: NOT LOADED")
         
 except ImportError as e:
-    print(f"❌ Cannot import AI tutor: {e}")
+    print(f" Cannot import AI tutor: {e}")
     AI_AVAILABLE = False
     ai_tutor = None
 except Exception as e:
-    print(f"❌ Error: {e}")
+    print(f" Error: {e}")
     AI_AVAILABLE = False
     ai_tutor = None
 
@@ -118,7 +118,7 @@ def simple_chat(request):
         'subjects': ['Math', 'Science', 'English']
     })
 
-# ========== API ENDPOINTS ==========
+# API ENDPOINTS 
 @csrf_exempt
 def ask_tutor_api(request):
     """Main API endpoint"""
@@ -133,7 +133,7 @@ def ask_tutor_api(request):
         if not question:
             return JsonResponse({'error': 'Question is required'}, status=400)
         
-        print(f"🤖 Processing: {question[:50]}... ({subject})")
+        print(f" Processing: {question[:50]}... ({subject})")
         
         if AI_AVAILABLE and ai_tutor and ai_tutor.model:
             answer = ai_tutor.ask_tutor(question, subject)
@@ -206,7 +206,7 @@ def generate_assignment_api(request):
     except Exception as e:
         return JsonResponse({'error': str(e)}, status=500)
 
-# ========== TEST ENDPOINTS ==========
+# TEST ENDPOINTS 
 def test_view(request):
     """Test endpoint"""
     return JsonResponse({
