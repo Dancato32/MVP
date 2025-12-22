@@ -13,3 +13,4 @@ urlpatterns = [
     # path('accounts/logout/', views.logout_view, name='logout'),  # REMOVE THIS
     # path('accounts/profile/', views.profile_view, name='profile'),  # REMOVE THIS
 ]
+

@@ -1,0 +1,28 @@
+# requirements.txt
+# Django & Web
+django==4.2.10
+djangorestframework==3.14.0
+django-cors-headers==4.3.1
+python-decouple==3.8
+
+# AI/ML (CPU optimized)
+torch==2.1.2
+torchvision
+torchaudio
+--index-url https://download.pytorch.org/whl/cpu
+
+# Hugging Face
+transformers==4.36.0
+accelerate==0.25.0
+peft==0.7.0
+bitsandbytes==0.41.3
+datasets==2.16.0
+einops==0.7.0
+sentencepiece==0.1.99
+
+# Utilities
+requests==2.31.0
+pandas==2.1.4
+numpy==1.24.3
+scipy==1.11.4
+evaluate==0.4.1

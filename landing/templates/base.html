@@ -387,6 +387,122 @@
             from { transform: translateX(100%); opacity: 0; }
             to { transform: translateX(0); opacity: 1; }
         }
+        
+        /* New AI Tutor Styles */
+        .tutor-chat-container {
+            max-height: 70vh;
+            overflow-y: auto;
+            border-radius: 20px;
+            border: 4px solid var(--ai-purple);
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+        }
+        
+        .tutor-message {
+            background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
+            border-radius: 20px;
+            padding: 15px;
+            margin: 10px;
+            max-width: 80%;
+            align-self: flex-start;
+            border-left: 5px solid var(--ai-purple);
+            position: relative;
+        }
+        
+        .tutor-message::before {
+            content: '🤖';
+            position: absolute;
+            left: -35px;
+            top: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .student-message {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #6a8cff 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 15px;
+            margin: 10px;
+            max-width: 80%;
+            align-self: flex-end;
+            border-right: 5px solid var(--happy-yellow);
+            position: relative;
+        }
+        
+        .student-message::before {
+            content: '👦';
+            position: absolute;
+            right: -35px;
+            top: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .typing-indicator {
+            display: flex;
+            padding: 15px;
+            gap: 5px;
+        }
+        
+        .typing-indicator span {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--ai-purple);
+            animation: typing 1s infinite;
+        }
+        
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+        
+        @keyframes typing {
+            0%, 100% { transform: translateY(0); opacity: 0.5; }
+            50% { transform: translateY(-10px); opacity: 1; }
+        }
+        
+        .subject-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .subject-badge:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .subject-math { background: linear-gradient(135deg, #ff6b9d, #ff9a3c); color: white; }
+        .subject-english { background: linear-gradient(135deg, #4a6fff, #9d4edd); color: white; }
+        .subject-science { background: linear-gradient(135deg, #00d4aa, #00b894); color: white; }
+        .subject-history { background: linear-gradient(135deg, #ff9a3c, #ffd93d); color: var(--text-dark); }
+        
+        /* AI Assignment Generator Styles */
+        .assignment-card {
+            border: 3px dashed var(--ai-purple);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 15px 0;
+            background: linear-gradient(135deg, #f8f0ff 0%, white 100%);
+            transition: all 0.3s;
+        }
+        
+        .assignment-card:hover {
+            border-style: solid;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(157, 78, 221, 0.2);
+        }
+        
+        .difficulty-easy { border-left: 5px solid var(--secondary-green); }
+        .difficulty-medium { border-left: 5px solid var(--happy-yellow); }
+        .difficulty-hard { border-left: 5px solid var(--bright-pink); }
+        
+        /* Quick fixes for dropdown links */
+        .dropdown-item.disabled-link {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
     </style>
     
     {% block extra_css %}{% endblock %}
@@ -395,7 +511,7 @@
     <!-- Navigation -->
     <nav class="navbar navbar-expand-lg navbar-dark">
         <div class="container">
-            <a class="navbar-brand" href="{% url 'home' %}">
+            <a class="navbar-brand" href="/">
                 <i class="fas fa-robot me-2"></i>NEXA AI
             </a>
             
@@ -406,12 +522,12 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
-                        <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="{% url 'home' %}">
+                        <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="/">
                             <i class="fas fa-home me-1"></i>Home
                         </a>
                     </li>
                     
-                    <!-- AI Features Menu -->
+                    <!-- AI Features Menu - FIXED: Using direct paths -->
                     {% if user.is_authenticated %}
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle ai-feature" href="#" role="button" data-bs-toggle="dropdown">
@@ -419,131 +535,139 @@
                             <span class="ai-indicator">NEW</span>
                         </a>
                         <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="{% url 'assignment_generator' %}">
-                                <i class="fas fa-magic me-2 text-purple"></i>AI Assignment Generator
-                                <span class="badge bg-success float-end">✨</span>
-                            </a></li>
-                            <li><a class="dropdown-item" href="{% url 'tutor_chat' %}">
-                                <i class="fas fa-robot me-2 text-blue"></i>AI Tutor Chat
-                                <span class="badge bg-info float-end">🤖</span>
-                            </a></li>
-                            <li><a class="dropdown-item" href="{% url 'my_assignments' %}">
-                                <i class="fas fa-tasks me-2 text-green"></i>My AI Assignments
-                            </a></li>
-                            <li><a class="dropdown-item" href="{% url 'learning_analytics' %}">
-                                <i class="fas fa-chart-line me-2 text-orange"></i>Learning Analytics
-                                <span class="badge bg-warning float-end">📊</span>
-                            </a></li>
+                            <li>
+                                <a class="dropdown-item" href="/tutor/assignment-generator/">
+                                    <i class="fas fa-magic me-2 text-purple"></i>AI Assignment Generator
+                                    <span class="badge bg-success float-end">✨</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="/tutor/tutor-chat/">
+                                    <i class="fas fa-robot me-2 text-blue"></i>AI Tutor Chat
+                                    <span class="badge bg-info float-end">🤖</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="/tutor/my-assignments/">
+                                    <i class="fas fa-tasks me-2 text-green"></i>My AI Assignments
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="/tutor/learning-analytics/">
+                                    <i class="fas fa-chart-line me-2 text-orange"></i>Learning Analytics
+                                    <span class="badge bg-warning float-end">📊</span>
+                                </a>
+                            </li>
                             <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item" href="{% url 'explain_concept' %}">
-                                <i class="fas fa-question-circle me-2 text-primary"></i>Explain a Concept
-                            </a></li>
+                            <li>
+                                <a class="dropdown-item" href="/tutor/explain-concept/">
+                                    <i class="fas fa-question-circle me-2 text-primary"></i>Explain a Concept
+                                </a>
+                            </li>
                         </ul>
                     </li>
                     {% endif %}
                     
                     <li class="nav-item">
-                        <a class="nav-link {% if 'about' in request.path %}active{% endif %}" href="{% url 'about' %}">
+                        <a class="nav-link {% if 'about' in request.path %}active{% endif %}" href="/about/">
                             <i class="fas fa-users me-1"></i>About
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {% if 'contact' in request.path %}active{% endif %}" href="{% url 'contact' %}">
+                        <a class="nav-link {% if 'contact' in request.path %}active{% endif %}" href="/contact/">
                             <i class="fas fa-address-book me-1"></i>Contact
                         </a>
                     </li>
                     
-                    <!-- Authentication Links -->
+                    <!-- Authentication Links - FIXED: Using direct paths -->
                     {% if user.is_authenticated %}
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
                             <i class="fas fa-user-astronaut me-1"></i>
                             {{ user.first_name|default:user.username }}
-                            {% if user.profile.user_type == 'student' %}
-                                <span class="user-role-badge badge-student">👦 Student</span>
-                            {% elif user.profile.user_type == 'teacher' %}
-                                <span class="user-role-badge badge-teacher">👨‍🏫 Teacher</span>
-                            {% elif user.profile.user_type == 'parent' %}
-                                <span class="user-role-badge badge-parent">👨‍👩‍👧‍👦 Parent</span>
-                            {% elif user.profile.user_type == 'admin' or user.is_superuser %}
-                                <span class="user-role-badge badge-admin">⚙️ Admin</span>
-                            {% endif %}
-                            
-                            <!-- Notification Badge - FIXED -->
-                            {% if user.ai_assignments.exists %}
-                                {% with total_assignments=user.ai_assignments.all %}
-                                    {% if total_assignments %}
-                                        <span class="notification-badge">{{ total_assignments|length }}</span>
-                                    {% endif %}
-                                {% endwith %}
-                            {% endif %}
+                            {% with profile=user.profile|default:None %}
+                                {% if profile.user_type == 'student' %}
+                                    <span class="user-role-badge badge-student">👦 Student</span>
+                                {% elif profile.user_type == 'teacher' %}
+                                    <span class="user-role-badge badge-teacher">👨‍🏫 Teacher</span>
+                                {% elif profile.user_type == 'parent' %}
+                                    <span class="user-role-badge badge-parent">👨‍👩‍👧‍👦 Parent</span>
+                                {% elif profile.user_type == 'admin' or user.is_superuser %}
+                                    <span class="user-role-badge badge-admin">⚙️ Admin</span>
+                                {% endif %}
+                            {% endwith %}
                         </a>
                         <ul class="dropdown-menu">
-                            <!-- Dashboard Link based on user type -->
+                            <!-- Dashboard Links - FIXED: Using direct paths -->
                             <li>
-                                {% if user.profile.user_type == 'student' %}
-                                <a class="dropdown-item" href="{% url 'student_dashboard' %}">
-                                    <i class="fas fa-tachometer-alt me-2"></i>Student Dashboard
-                                    <span class="badge bg-success float-end">👦</span>
-                                </a>
-                                {% elif user.profile.user_type == 'teacher' %}
-                                <a class="dropdown-item" href="{% url 'teacher_dashboard' %}">
-                                    <i class="fas fa-tachometer-alt me-2"></i>Teacher Dashboard
-                                    <span class="badge bg-primary float-end">👨‍🏫</span>
-                                </a>
-                                {% elif user.profile.user_type == 'parent' %}
-                                <a class="dropdown-item" href="{% url 'parent_dashboard' %}">
-                                    <i class="fas fa-tachometer-alt me-2"></i>Parent Dashboard
-                                    <span class="badge bg-warning float-end">👨‍👩‍👧‍👦</span>
-                                </a>
-                                {% elif user.profile.user_type == 'admin' or user.is_superuser %}
-                                <a class="dropdown-item" href="{% url 'admin_dashboard' %}">
-                                    <i class="fas fa-tachometer-alt me-2"></i>Admin Dashboard
-                                    <span class="badge bg-danger float-end">⚙️</span>
-                                </a>
-                                {% else %}
-                                <a class="dropdown-item" href="{% url 'dashboard_redirect' %}">
-                                    <i class="fas fa-tachometer-alt me-2"></i>My Dashboard
-                                </a>
-                                {% endif %}
+                                {% with profile=user.profile|default:None %}
+                                    {% if profile.user_type == 'student' %}
+                                    <a class="dropdown-item" href="/tutor/student-dashboard/">
+                                        <i class="fas fa-tachometer-alt me-2"></i>Student Dashboard
+                                        <span class="badge bg-success float-end">👦</span>
+                                    </a>
+                                    {% elif profile.user_type == 'teacher' %}
+                                    <a class="dropdown-item" href="/tutor/assignment-generator/">
+                                        <i class="fas fa-tachometer-alt me-2"></i>Teacher Dashboard
+                                        <span class="badge bg-primary float-end">👨‍🏫</span>
+                                    </a>
+                                    {% elif profile.user_type == 'parent' %}
+                                    <a class="dropdown-item" href="/tutor/learning-analytics/">
+                                        <i class="fas fa-tachometer-alt me-2"></i>Parent Dashboard
+                                        <span class="badge bg-warning float-end">👨‍👩‍👧‍👦</span>
+                                    </a>
+                                    {% elif profile.user_type == 'admin' or user.is_superuser %}
+                                    <a class="dropdown-item" href="/tutor/student-dashboard/">
+                                        <i class="fas fa-tachometer-alt me-2"></i>Admin Dashboard
+                                        <span class="badge bg-danger float-end">⚙️</span>
+                                    </a>
+                                    {% else %}
+                                    <a class="dropdown-item disabled-link" href="#">
+                                        <i class="fas fa-tachometer-alt me-2"></i>My Dashboard
+                                    </a>
+                                    {% endif %}
+                                {% endwith %}
                             </li>
                             
                             <!-- Profile and AI Links -->
-                            <li><a class="dropdown-item" href="{% url 'profile' %}">
-                                <i class="fas fa-user-circle me-2"></i>My Profile
-                            </a></li>
+                            <li>
+                                <a class="dropdown-item" href="/accounts/profile/">
+                                    <i class="fas fa-user-circle me-2"></i>My Profile
+                                </a>
+                            </li>
                             
-                            <!-- My AI Assignments - FIXED -->
-                            {% if user.ai_assignments.exists %}
-                            <li><a class="dropdown-item" href="{% url 'my_assignments' %}">
-                                <i class="fas fa-tasks me-2 text-warning"></i>My Assignments
-                                <span class="badge bg-warning float-end">{{ user.ai_assignments.count }}</span>
-                            </a></li>
-                            {% endif %}
+                            <!-- AI Tutor Chat -->
+                            <li>
+                                <a class="dropdown-item" href="/tutor/tutor-chat/">
+                                    <i class="fas fa-robot me-2 text-info"></i>AI Tutor Chat
+                                    <span class="badge bg-info float-end">🤖</span>
+                                </a>
+                            </li>
                             
-                            <!-- Recent AI Sessions - FIXED -->
-                            {% if user.ai_sessions.exists %}
-                            <li><a class="dropdown-item" href="{% url 'tutor_chat' %}">
-                                <i class="fas fa-robot me-2 text-info"></i>AI Tutor Chat
-                                <span class="badge bg-info float-end">🤖</span>
-                            </a></li>
-                            {% endif %}
+                            <!-- My Assignments -->
+                            <li>
+                                <a class="dropdown-item" href="/tutor/my-assignments/">
+                                    <i class="fas fa-tasks me-2 text-warning"></i>My Assignments
+                                </a>
+                            </li>
                             
                             <li><hr class="dropdown-divider"></li>
                             
-                            <li><a class="dropdown-item text-danger" href="{% url 'logout' %}">
-                                <i class="fas fa-sign-out-alt me-2"></i>Logout
-                            </a></li>
+                            <li>
+                                <a class="dropdown-item text-danger" href="/accounts/logout/">
+                                    <i class="fas fa-sign-out-alt me-2"></i>Logout
+                                </a>
+                            </li>
                         </ul>
                     </li>
                     {% else %}
                     <li class="nav-item">
-                        <a class="nav-link {% if 'login' in request.path %}active{% endif %}" href="{% url 'login' %}">
+                        <a class="nav-link {% if 'login' in request.path %}active{% endif %}" href="/accounts/login/">
                             <i class="fas fa-sign-in-alt me-1"></i>Login
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="btn btn-ai ms-2 pulse" href="{% url 'signup' %}">
+                        <a class="btn btn-ai ms-2 pulse" href="/accounts/signup/">
                             <i class="fas fa-user-plus me-1"></i>Join Free!
                         </a>
                     </li>
@@ -561,16 +685,18 @@
                 <span class="character floating" style="animation-delay: 0.2s">🎓</span>
                 <span class="character floating" style="animation-delay: 0.4s">📚</span>
                 <span class="character floating" style="animation-delay: 0.6s">✨</span>
-                {% if user.is_authenticated and user.profile.user_type == 'student' %}
-                <span class="character floating" style="animation-delay: 0.8s">🏆</span>
-                {% elif user.is_authenticated and user.profile.user_type == 'teacher' %}
-                <span class="character floating" style="animation-delay: 0.8s">👨‍🏫</span>
-                {% elif user.is_authenticated and user.profile.user_type == 'parent' %}
-                <span class="character floating" style="animation-delay: 0.8s">👨‍👩‍👧‍👦</span>
-                {% endif %}
                 {% if user.is_authenticated %}
-                <span class="character floating" style="animation-delay: 1s">💡</span>
-                <span class="character floating" style="animation-delay: 1.2s">🚀</span>
+                    {% with profile=user.profile|default:None %}
+                        {% if profile.user_type == 'student' %}
+                        <span class="character floating" style="animation-delay: 0.8s">🏆</span>
+                        {% elif profile.user_type == 'teacher' %}
+                        <span class="character floating" style="animation-delay: 0.8s">👨‍🏫</span>
+                        {% elif profile.user_type == 'parent' %}
+                        <span class="character floating" style="animation-delay: 0.8s">👨‍👩‍👧‍👦</span>
+                        {% endif %}
+                    {% endwith %}
+                    <span class="character floating" style="animation-delay: 1s">💡</span>
+                    <span class="character floating" style="animation-delay: 1.2s">🚀</span>
                 {% endif %}
             </div>
         </div>
@@ -583,14 +709,17 @@
                     <h4 class="rainbow-text mb-3">✨ AI-Powered Learning is Here! ✨</h4>
                     <p class="mb-2">Try our new AI features:</p>
                     <div class="d-flex justify-content-center flex-wrap gap-2">
-                        <a href="{% url 'assignment_generator' %}" class="btn btn-primary btn-sm">
+                        <a href="/tutor/assignment-generator/" class="btn btn-primary btn-sm">
                             <i class="fas fa-magic me-1"></i>Generate Assignments
                         </a>
-                        <a href="{% url 'tutor_chat' %}" class="btn btn-info btn-sm text-white">
+                        <a href="/tutor/tutor-chat/" class="btn btn-info btn-sm text-white">
                             <i class="fas fa-robot me-1"></i>Chat with AI Tutor
                         </a>
-                        <a href="{% url 'learning_analytics' %}" class="btn btn-success btn-sm">
+                        <a href="/tutor/learning-analytics/" class="btn btn-success btn-sm">
                             <i class="fas fa-chart-line me-1"></i>View Analytics
+                        </a>
+                        <a href="/tutor/explain-concept/" class="btn btn-warning btn-sm">
+                            <i class="fas fa-question-circle me-1"></i>Explain Concept
                         </a>
                     </div>
                 </div>
@@ -637,30 +766,37 @@
                     </h5>
                     <p>Making learning fun and exciting for every child in Ghana! 🎉</p>
                     <div class="social-links">
-                        <a href="#" class="text-white me-3"><i class="fab fa-facebook fa-2x"></i></a>
-                        <a href="#" class="text-white me-3"><i class="fab fa-twitter fa-2x"></i></a>
-                        <a href="#" class="text-white me-3"><i class="fab fa-instagram fa-2x"></i></a>
-                        <a href="#" class="text-white"><i class="fab fa-youtube fa-2x"></i></a>
+                        <a href="https://www.instagram.com/reindeer.693153" class="text-white me-3" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-instagram fa-2x"></i>
+                        </a>
+                        <a href="https://www.youtube.com/@NEXA-m7l" class="text-white me-3" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-youtube fa-2x"></i>
+                        </a>
+                        <a href="https://www.tiktok.com/@nexa.studios5?_r=1&_t=ZM-91xvhyxPZaW" class="text-white" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-tiktok fa-2x"></i>
+                        </a>
                     </div>
                 </div>
                 
                 <div class="col-lg-2 col-md-6 mb-4">
                     <h5 class="mb-3">For Students</h5>
                     <ul class="list-unstyled">
-                        <li><a href="{% url 'dashboard_redirect' %}" class="text-white text-decoration-none">🎮 Learning Games</a></li>
-                        <li><a href="{% url 'assignment_generator' %}" class="text-white text-decoration-none">🤖 AI Assignments</a></li>
-                        <li><a href="{% url 'dashboard_redirect' %}" class="text-white text-decoration-none">🏆 Achievements</a></li>
-                        <li><a href="{% url 'dashboard_redirect' %}" class="text-white text-decoration-none">🎯 Quizzes</a></li>
+                        <!-- FIXED: Direct links -->
+                        <li><a href="/tutor/student-dashboard/" class="text-white text-decoration-none">🎮 Learning Games</a></li>
+                        <li><a href="/tutor/assignment-generator/" class="text-white text-decoration-none">🤖 AI Assignments</a></li>
+                        <li><a href="/tutor/student-dashboard/" class="text-white text-decoration-none">🏆 Achievements</a></li>
+                        <li><a href="/tutor/tutor-chat/" class="text-white text-decoration-none">🎯 AI Tutor</a></li>
                     </ul>
                 </div>
                 
                 <div class="col-lg-2 col-md-6 mb-4">
                     <h5 class="mb-3">For Parents</h5>
                     <ul class="list-unstyled">
-                        <li><a href="{% url 'dashboard_redirect' %}" class="text-white text-decoration-none">👨‍👩‍👧‍👦 Parent Portal</a></li>
-                        <li><a href="{% url 'learning_analytics' %}" class="text-white text-decoration-none">📊 Progress Reports</a></li>
-                        <li><a href="#" class="text-white text-decoration-none">🏫 School Info</a></li>
-                        <li><a href="#" class="text-white text-decoration-none">📱 Mobile App</a></li>
+                        <!-- FIXED: Direct links -->
+                        <li><a href="/tutor/learning-analytics/" class="text-white text-decoration-none">👨‍👩‍👧‍👦 Parent Portal</a></li>
+                        <li><a href="/tutor/learning-analytics/" class="text-white text-decoration-none">📊 Progress Reports</a></li>
+                        <li><a href="/tutor/assignment-generator/" class="text-white text-decoration-none">🏫 Homework Help</a></li>
+                        <li><a href="/contact/" class="text-white text-decoration-none">📱 Contact Us</a></li>
                     </ul>
                 </div>
                 
@@ -674,9 +810,11 @@
                         <span class="badge bg-gradient-success mb-2">📝 Smart Assignments</span>
                         <span class="badge bg-gradient-warning mb-2">📊 Learning Analytics</span>
                         <span class="badge bg-gradient-info mb-2">💬 Instant Feedback</span>
+                        <span class="badge bg-gradient-danger mb-2">🎯 Personalized Learning</span>
+                        <span class="badge bg-gradient-purple mb-2">📚 WAEC Prep</span>
                     </div>
                     {% if not user.is_authenticated %}
-                    <a href="{% url 'signup' %}" class="btn btn-ai btn-sm mt-2">
+                    <a href="/accounts/signup/" class="btn btn-ai btn-sm mt-2">
                         <i class="fas fa-rocket me-1"></i>Try AI Features Free
                     </a>
                     {% endif %}
@@ -696,9 +834,9 @@
                     <span class="emoji">🔒</span> 
                     <a href="#" class="text-white text-decoration-none me-3">Safe Space Policy</a>
                     <span class="emoji">👨‍🏫</span>
-                    <a href="#" class="text-white text-decoration-none me-3">Teacher Resources</a>
+                    <a href="/tutor/assignment-generator/" class="text-white text-decoration-none me-3">Teacher Resources</a>
                     <span class="emoji">🤖</span>
-                    <a href="{% url 'assignment_generator' %}" class="text-white text-decoration-none">AI Tools</a>
+                    <a href="/tutor/assignment-generator/" class="text-white text-decoration-none">AI Tools</a>
                 </div>
             </div>
         </div>
@@ -706,6 +844,9 @@
 
     <!-- Bootstrap 5 JS Bundle with Popper -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- jQuery (for AJAX calls) -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     
     <!-- Custom JS -->
     <script>
@@ -743,31 +884,21 @@
             
             navLinks.forEach(link => {
                 const linkPath = link.getAttribute('href');
-                if (linkPath && (
-                    currentPath === linkPath || 
-                    (currentPath === '/' && linkPath === '/') ||
-                    (currentPath.includes('ai') && linkPath.includes('ai')) ||
-                    (currentPath.includes('about') && linkPath.includes('about')) ||
-                    (currentPath.includes('contact') && linkPath.includes('contact')) ||
-                    (currentPath.includes('login') && linkPath.includes('login'))
-                )) {
+                if (linkPath && currentPath === linkPath) {
                     link.classList.add('active');
                 }
             });
             
-            // Add welcome message for logged in users
+            // Add AI welcome message
             {% if user.is_authenticated %}
             console.log(`Welcome back, {{ user.first_name|default:user.username }}! 🎉`);
             
             // Show AI welcome if it's their first time
             const aiWelcomeShown = localStorage.getItem('aiWelcomeShown');
-            if (!aiWelcomeShown && '{{ user.profile.user_type }}' === 'student') {
+            if (!aiWelcomeShown) {
                 setTimeout(() => {
-                    const aiBanner = document.querySelector('.ai-bubble');
-                    if (aiBanner) {
-                        aiBanner.style.animation = 'pulse 2s';
-                    }
-                }, 1000);
+                    AIHelper.showNotification('Welcome to AI Tutor! Ask me anything about WAEC subjects! 🤖', 'info');
+                }, 2000);
                 localStorage.setItem('aiWelcomeShown', 'true');
             }
             {% endif %}
@@ -782,6 +913,318 @@
                     this.style.transform = '';
                 });
             });
+        });
+        
+        // Enhanced AI Helper with API integration
+        window.AIHelper = {
+            csrfToken: '',
+            
+            init: function() {
+                // Get CSRF token for AJAX requests
+                this.csrfToken = document.querySelector('[name=csrfmiddlewaretoken]')?.value || 
+                                document.cookie.match(/csrftoken=([^;]+)/)?.[1] || '';
+                
+                console.log('AI Helper initialized with CSRF token:', this.csrfToken ? 'Found' : 'Not found');
+            },
+            
+            // API call to AI tutor
+            askTutor: async function(question, subject = 'General', callback) {
+                try {
+                    const response = await $.ajax({
+                        url: '/tutor/api/ask/',
+                        method: 'POST',
+                        headers: {
+                            'X-CSRFToken': this.csrfToken,
+                            'Content-Type': 'application/json'
+                        },
+                        data: JSON.stringify({
+                            question: question,
+                            subject: subject
+                        })
+                    });
+                    
+                    if (callback && typeof callback === 'function') {
+                        callback(response);
+                    }
+                    
+                    return response;
+                } catch (error) {
+                    console.error('AI Tutor API error:', error);
+                    AIHelper.showNotification('Sorry, AI Tutor is unavailable right now. Please try again later.', 'error');
+                    return null;
+                }
+            },
+            
+            // Generate assignment
+            generateAssignment: async function(subject, topic, difficulty, num_questions, callback) {
+                try {
+                    const response = await $.ajax({
+                        url: '/tutor/api/generate-assignment/',
+                        method: 'POST',
+                        headers: {
+                            'X-CSRFToken': this.csrfToken,
+                            'Content-Type': 'application/json'
+                        },
+                        data: JSON.stringify({
+                            subject: subject,
+                            topic: topic,
+                            difficulty: difficulty,
+                            num_questions: num_questions
+                        })
+                    });
+                    
+                    if (callback && typeof callback === 'function') {
+                        callback(response);
+                    }
+                    
+                    return response;
+                } catch (error) {
+                    console.error('Assignment generation error:', error);
+                    AIHelper.showNotification('Failed to generate assignment. Please try again.', 'error');
+                    return null;
+                }
+            },
+            
+            // Setup tutor chat interface
+            setupTutorChat: function(containerId) {
+                const container = document.getElementById(containerId);
+                if (!container) return;
+                
+                const chatHistory = container.querySelector('.chat-history');
+                const input = container.querySelector('.tutor-input');
+                const sendBtn = container.querySelector('.send-btn');
+                const subjectSelect = container.querySelector('.subject-select');
+                
+                if (!chatHistory || !input || !sendBtn) return;
+                
+                // Load previous messages
+                this.loadChatHistory(chatHistory);
+                
+                sendBtn.addEventListener('click', () => this.sendMessage(chatHistory, input, subjectSelect));
+                input.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') this.sendMessage(chatHistory, input, subjectSelect);
+                });
+            },
+            
+            sendMessage: function(chatHistory, input, subjectSelect) {
+                const question = input.value.trim();
+                const subject = subjectSelect ? subjectSelect.value : 'General';
+                
+                if (!question) return;
+                
+                // Add student message
+                this.addMessage(chatHistory, 'student', question);
+                input.value = '';
+                
+                // Show typing indicator
+                this.showTyping(chatHistory);
+                
+                // Send to AI tutor
+                this.askTutor(question, subject, (response) => {
+                    // Remove typing indicator
+                    this.removeTyping(chatHistory);
+                    
+                    if (response && response.answer) {
+                        this.addMessage(chatHistory, 'tutor', response.answer);
+                        this.saveChatHistory(chatHistory);
+                    }
+                });
+            },
+            
+            addMessage: function(container, sender, message) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `${sender}-message`;
+                messageDiv.innerHTML = `<p>${message}</p>`;
+                container.appendChild(messageDiv);
+                container.scrollTop = container.scrollHeight;
+            },
+            
+            showTyping: function(container) {
+                const typingDiv = document.createElement('div');
+                typingDiv.className = 'typing-indicator';
+                typingDiv.id = 'typing-indicator';
+                typingDiv.innerHTML = `
+                    <div class="tutor-message">
+                        <span></span><span></span><span></span>
+                    </div>
+                `;
+                container.appendChild(typingDiv);
+                container.scrollTop = container.scrollHeight;
+            },
+            
+            removeTyping: function(container) {
+                const typing = document.getElementById('typing-indicator');
+                if (typing) typing.remove();
+            },
+            
+            loadChatHistory: function(container) {
+                const saved = localStorage.getItem('nexaTutorChat');
+                if (saved) {
+                    container.innerHTML = saved;
+                    container.scrollTop = container.scrollHeight;
+                }
+            },
+            
+            saveChatHistory: function(container) {
+                localStorage.setItem('nexaTutorChat', container.innerHTML);
+            },
+            
+            showLoading: function(element) {
+                if (!element) return;
+                element.classList.add('ai-loading');
+                element.disabled = true;
+                const originalText = element.innerHTML;
+                element.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Processing...';
+                element.dataset.originalText = originalText;
+            },
+            
+            hideLoading: function(element) {
+                if (!element) return;
+                element.classList.remove('ai-loading');
+                element.disabled = false;
+                if (element.dataset.originalText) {
+                    element.innerHTML = element.dataset.originalText;
+                }
+            },
+            
+            showNotification: function(message, type = 'info') {
+                const alert = document.createElement('div');
+                alert.className = `alert alert-${type} alert-dismissible fade show bubble alert-message mb-2`;
+                alert.innerHTML = `
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'} me-2"></i>
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                `;
+                
+                let container = document.querySelector('.messages-container');
+                if (!container) {
+                    container = document.createElement('div');
+                    container.className = 'messages-container';
+                    document.body.appendChild(container);
+                }
+                
+                container.appendChild(alert);
+                
+                // Auto remove after 5 seconds
+                setTimeout(() => {
+                    if (alert.parentNode) {
+                        const bsAlert = new bootstrap.Alert(alert);
+                        bsAlert.close();
+                    }
+                }, 5000);
+            },
+            
+            // Setup assignment generator form
+            setupAssignmentForm: function(formId) {
+                const form = document.getElementById(formId);
+                if (!form) return;
+                
+                form.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    
+                    const submitBtn = form.querySelector('button[type="submit"]');
+                    const subject = form.querySelector('#subject').value;
+                    const topic = form.querySelector('#topic').value;
+                    const difficulty = form.querySelector('#difficulty').value;
+                    const numQuestions = form.querySelector('#num_questions').value;
+                    
+                    if (!subject || !topic) {
+                        AIHelper.showNotification('Please fill in all required fields', 'warning');
+                        return;
+                    }
+                    
+                    AIHelper.showLoading(submitBtn);
+                    
+                    const response = await AIHelper.generateAssignment(
+                        subject, topic, difficulty, numQuestions
+                    );
+                    
+                    AIHelper.hideLoading(submitBtn);
+                    
+                    if (response && response.assignment) {
+                        AIHelper.showAssignmentResult(response.assignment);
+                    }
+                });
+            },
+            
+            showAssignmentResult: function(assignment) {
+                // Create modal or display area for assignment
+                const modal = document.createElement('div');
+                modal.className = 'modal fade';
+                modal.id = 'assignmentModal';
+                modal.innerHTML = `
+                    <div class="modal-dialog modal-lg">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">📝 Your AI-Generated Assignment</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="assignment-card difficulty-${assignment.difficulty}">
+                                    <h6>Subject: ${assignment.subject}</h6>
+                                    <h6>Topic: ${assignment.topic}</h6>
+                                    <h6>Difficulty: ${assignment.difficulty}</h6>
+                                    <hr>
+                                    <div class="questions">
+                                        ${assignment.questions.map((q, i) => `
+                                            <div class="mb-3">
+                                                <p><strong>Q${i + 1}:</strong> ${q.question}</p>
+                                                ${q.options ? `
+                                                    <ul>
+                                                        ${q.options.map(opt => `<li>${opt}</li>`).join('')}
+                                                    </ul>
+                                                ` : ''}
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                <button type="button" class="btn btn-primary" onclick="AIHelper.printAssignment()">
+                                    <i class="fas fa-print me-2"></i>Print Assignment
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(modal);
+                const bsModal = new bootstrap.Modal(modal);
+                bsModal.show();
+            },
+            
+            printAssignment: function() {
+                window.print();
+            }
+        };
+        
+        // Initialize AI Helper
+        document.addEventListener('DOMContentLoaded', function() {
+            AIHelper.init();
+            
+            // Setup tutor chat if on chat page
+            if (document.querySelector('.tutor-chat-container')) {
+                AIHelper.setupTutorChat('tutorChat');
+            }
+            
+            // Setup assignment generator if on that page
+            if (document.getElementById('assignmentForm')) {
+                AIHelper.setupAssignmentForm('assignmentForm');
+            }
+            
+            // Add role-based theme
+            {% if user.is_authenticated %}
+                {% with profile=user.profile|default:None %}
+                    {% if profile.user_type == 'student' %}
+                    document.body.classList.add('student-theme');
+                    {% elif profile.user_type == 'teacher' %}
+                    document.body.classList.add('teacher-theme');
+                    {% elif profile.user_type == 'parent' %}
+                    document.body.classList.add('parent-theme');
+                    {% endif %}
+                {% endwith %}
+            {% endif %}
         });
         
         // Fun click effects
@@ -815,7 +1258,7 @@
             }
         });
         
-        // Add CSS for sparkle animation
+        // Add CSS for animations
         const style = document.createElement('style');
         style.textContent = `
             @keyframes fadeOut {
@@ -823,49 +1266,11 @@
                 100% { opacity: 0; transform: scale(2) translateY(-20px); }
             }
             
-            /* Improve dropdown visibility */
-            .dropdown-menu {
-                border: 3px solid var(--primary-blue);
-                border-radius: 15px;
-                overflow: hidden;
-                box-shadow: 0 10px 40px rgba(74, 111, 255, 0.2);
-            }
+            /* Role-based themes */
+            .student-theme .navbar { background: linear-gradient(135deg, #00d4aa 0%, #4a6fff 100%); }
+            .teacher-theme .navbar { background: linear-gradient(135deg, #4a6fff 0%, #9d4edd 100%); }
+            .parent-theme .navbar { background: linear-gradient(135deg, #ff9a3c 0%, #ff6b9d 100%); }
             
-            .dropdown-item {
-                padding: 10px 20px;
-                transition: all 0.3s;
-                border-left: 3px solid transparent;
-            }
-            
-            .dropdown-item:hover {
-                background: linear-gradient(135deg, var(--primary-blue) 0%, #6a8cff 100%);
-                color: white;
-                transform: translateX(10px);
-                border-left-color: var(--happy-yellow);
-            }
-            
-            .dropdown-item i {
-                width: 20px;
-                text-align: center;
-            }
-            
-            .badge-gradient-primary {
-                background: linear-gradient(135deg, var(--primary-blue), #6a8cff);
-            }
-            
-            .badge-gradient-success {
-                background: linear-gradient(135deg, var(--secondary-green), #00b894);
-            }
-            
-            .badge-gradient-warning {
-                background: linear-gradient(135deg, var(--fun-orange), #ff7a45);
-            }
-            
-            .badge-gradient-info {
-                background: linear-gradient(135deg, var(--ai-purple), #7b2cbf);
-            }
-            
-            /* Loading animation for AI features */
             .ai-loading {
                 position: relative;
                 overflow: hidden;
@@ -886,132 +1291,39 @@
                 0% { left: -100%; }
                 100% { left: 100%; }
             }
+            
+            /* Responsive adjustments */
+            @media (max-width: 768px) {
+                .navbar-brand {
+                    font-size: 1.5rem;
+                }
+                
+                .character {
+                    font-size: 2rem;
+                }
+                
+                .tutor-chat-container {
+                    max-height: 60vh;
+                }
+                
+                .tutor-message, .student-message {
+                    max-width: 90%;
+                }
+            }
+            
+            /* Print styles for assignments */
+            @media print {
+                .navbar, .footer, .ai-bubble, .btn {
+                    display: none !important;
+                }
+                
+                .assignment-card {
+                    border: 1px solid #000 !important;
+                    box-shadow: none !important;
+                }
+            }
         `;
         document.head.appendChild(style);
-        
-        // AI Features helper
-        window.AIHelper = {
-            showLoading: function(element) {
-                element.classList.add('ai-loading');
-                element.disabled = true;
-                const originalText = element.innerHTML;
-                element.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Generating...';
-                element.dataset.originalText = originalText;
-            },
-            
-            hideLoading: function(element) {
-                element.classList.remove('ai-loading');
-                element.disabled = false;
-                if (element.dataset.originalText) {
-                    element.innerHTML = element.dataset.originalText;
-                }
-            },
-            
-            showNotification: function(message, type = 'info') {
-                const alert = document.createElement('div');
-                alert.className = `alert alert-${type} alert-dismissible fade show bubble alert-message`;
-                alert.innerHTML = `
-                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'} me-2"></i>
-                    ${message}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                `;
-                
-                const container = document.querySelector('.messages-container') || document.createElement('div');
-                if (!document.querySelector('.messages-container')) {
-                    container.className = 'messages-container';
-                    document.body.appendChild(container);
-                }
-                
-                container.appendChild(alert);
-                
-                // Auto remove after 5 seconds
-                setTimeout(() => {
-                    if (alert.parentNode) {
-                        const bsAlert = new bootstrap.Alert(alert);
-                        bsAlert.close();
-                    }
-                }, 5000);
-            },
-            
-            // Assignment generator specific helper
-            setupAssignmentForm: function() {
-                const form = document.getElementById('assignmentForm');
-                if (form) {
-                    form.addEventListener('submit', function(e) {
-                        const submitBtn = form.querySelector('button[type="submit"]');
-                        if (submitBtn) {
-                            AIHelper.showLoading(submitBtn);
-                            
-                            // Simulate AI generation time
-                            setTimeout(() => {
-                                AIHelper.hideLoading(submitBtn);
-                            }, 2000);
-                        }
-                    });
-                    
-                    // Add interactive effects to form elements
-                    const inputs = form.querySelectorAll('input, select, textarea');
-                    inputs.forEach(input => {
-                        input.addEventListener('focus', function() {
-                            this.parentElement.style.transform = 'translateY(-3px)';
-                        });
-                        
-                        input.addEventListener('blur', function() {
-                            this.parentElement.style.transform = '';
-                        });
-                    });
-                    
-                    // Add animation to difficulty level selection
-                    const difficultyRadios = form.querySelectorAll('input[name="difficulty"]');
-                    difficultyRadios.forEach(radio => {
-                        radio.addEventListener('change', function() {
-                            const labels = form.querySelectorAll('.form-check-label');
-                            labels.forEach(label => {
-                                label.parentElement.style.borderColor = 'transparent';
-                            });
-                            this.closest('.form-check').style.borderColor = 'var(--ai-purple)';
-                            this.closest('.form-check').style.boxShadow = '0 5px 15px rgba(157, 78, 221, 0.2)';
-                        });
-                    });
-                }
-            }
-        };
-        
-        // Initialize AI helper when page loads
-        document.addEventListener('DOMContentLoaded', function() {
-            // Check if we're on the assignment generator page
-            if (window.location.pathname.includes('ai_assignment_generator')) {
-                AIHelper.setupAssignmentForm();
-            }
-            
-            // Role-based page effects
-            const title = document.querySelector('title');
-            const body = document.body;
-            
-            {% if user.is_authenticated %}
-                {% if user.profile.user_type == 'student' %}
-                    if (!title.textContent.includes('👦')) {
-                        title.textContent = title.textContent.replace('NEXA AI', 'NEXA AI 👦');
-                    }
-                    body.classList.add('student-theme');
-                {% elif user.profile.user_type == 'teacher' %}
-                    if (!title.textContent.includes('👨‍🏫')) {
-                        title.textContent = title.textContent.replace('NEXA AI', 'NEXA AI 👨‍🏫');
-                    }
-                    body.classList.add('teacher-theme');
-                {% elif user.profile.user_type == 'parent' %}
-                    if (!title.textContent.includes('👨‍👩‍👧‍👦')) {
-                        title.textContent = title.textContent.replace('NEXA AI', 'NEXA AI 👨‍👩‍👧‍👦');
-                    }
-                    body.classList.add('parent-theme');
-                {% elif user.profile.user_type == 'admin' or user.is_superuser %}
-                    if (!title.textContent.includes('⚙️')) {
-                        title.textContent = title.textContent.replace('NEXA AI', 'NEXA AI ⚙️');
-                    }
-                    body.classList.add('admin-theme');
-                {% endif %}
-            {% endif %}
-        });
     </script>
     
     {% block extra_js %}{% endblock %}

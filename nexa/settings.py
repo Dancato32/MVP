@@ -33,8 +33,9 @@ ALLOWED_HOSTS = []
 load_dotenv()
 
 
+# Use TinyLlama for AI responses instead of Gemini API
+USE_TINY_LLAMA = True
 
-GEMINI_API_KEY = 'AIzaSyCP8XqG7Kq9uqtRQgz3dTlbkGLCfuX_u1o'
 # Application definition
 
 INSTALLED_APPS = [
@@ -44,11 +45,38 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'rest_framework',
+    'corsheaders',
     'landing',
     'accounts',
     'dashboards',
-    'ai_tutor',
+    'tutor_api',  
+    
+   
+   
 ]
+
+
+
+
+
+
+
+REST_FRAMEWORK = {
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticated',  # or AllowAny
+    ],
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.SessionAuthentication',
+        'rest_framework.authentication.BasicAuthentication',
+    ],
+}
+
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:8000",
+    "http://127.0.0.1:8000",
+]
+
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
